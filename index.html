@@ -1,0 +1,2828 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06151d">
+<meta name="description" content="EOY Christmas Wonderland 2026 – món quà Giáng Sinh dành riêng cho đại gia đình Echoes Of Youth, THPT Cam Đường.">
+<meta property="og:title" content="EOY Christmas Wonderland 2026">
+<meta property="og:description" content="A season of love, memories and magical voices.">
+ 
+<title>EOY Christmas Wonderland 2026</title>
+ 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+ 
+<style>
+ 
+/* =================================
+   01. GLOBAL DESIGN
+================================= */
+ 
+:root {
+  --gold: #f6d78b;
+  --gold-light: #fff1c9;
+  --red: #b52e40;
+  --green: #174a3d;
+  --dark: #06151d;
+  --white: #fff9ed;
+  --cream: #f5e6c8;
+}
+ 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+ 
+html {
+  scroll-behavior: smooth;
+}
+ 
+body {
+  background: var(--dark);
+  color: var(--white);
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+}
+ 
+button, input, select {
+  font-family: inherit;
+}
+ 
+button {
+  cursor: pointer;
+}
+ 
+::selection {
+  background: #d9b66d;
+  color: #10231d;
+}
+ 
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -5;
+  background:
+    radial-gradient(ellipse at 50% 100%, #1c5945 0%, transparent 65%),
+    linear-gradient(180deg, #071625, #092c32 65%, #071d1c);
+}
+ 
+.stars {
+  position: fixed;
+  inset: 0;
+  z-index: -4;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, white 90%, transparent),
+    radial-gradient(2px 2px at 70% 20%, #f8dfa0 90%, transparent),
+    radial-gradient(1px 1px at 40% 70%, white 90%, transparent),
+    radial-gradient(2px 2px at 90% 60%, white 90%, transparent);
+  background-size: 250px 250px;
+  animation: starMove 18s linear infinite;
+}
+ 
+@keyframes starMove {
+  to { transform: translateY(-100px); }
+}
+ 
+.aurora {
+  position: fixed;
+  width: 100%;
+  height: 350px;
+  top: 0;
+  left: 0;
+  z-index: -3;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    #2b9b7a25,
+    #68cbbd20,
+    #d6c16d15,
+    transparent
+  );
+  filter: blur(55px);
+  animation: aurora 9s ease-in-out infinite alternate;
+}
+ 
+@keyframes aurora {
+  from { transform: translateX(-15%) rotate(-8deg); }
+  to { transform: translateX(15%) rotate(8deg); }
+}
+ 
+#snowCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 50;
+  pointer-events: none;
+}
+ 
+/* =================================
+   02. OPENING SCREEN
+================================= */
+ 
+.entry-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background:
+    linear-gradient(#03151be0,#061c20ee),
+    radial-gradient(ellipse at center, #1a5845, #06151d);
+  transition: opacity .8s, visibility .8s;
+}
+ 
+.entry-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+ 
+.entry-card {
+  width: 100%;
+  max-width: 490px;
+  padding: 45px 38px;
+  text-align: center;
+  border: 1px solid #e7c77b80;
+  border-radius: 25px;
+  background: linear-gradient(145deg,#17463c,#0b262b);
+  box-shadow:
+    0 0 30px #f6d78b20,
+    0 20px 80px #0008,
+    inset 0 0 30px #f6d78b09;
+  position: relative;
+  overflow: hidden;
+}
+ 
+.entry-card::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid #f6d78b35;
+  border-radius: 19px;
+  pointer-events: none;
+}
+ 
+.entry-symbol {
+  font-size: 55px;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 0 15px #f6d78b);
+}
+ 
+.entry-card .eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+ 
+.entry-card h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 54px;
+  color: var(--gold-light);
+  font-weight: 400;
+}
+ 
+.entry-card .description {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #d6e5df;
+  margin: 15px 0 25px;
+}
+ 
+.entry-card label {
+  display: block;
+  text-align: left;
+  font-size: 11px;
+  color: var(--gold);
+  margin: 17px 0 8px;
+  letter-spacing: 1px;
+}
+ 
+.entry-card input,
+.entry-card select {
+  width: 100%;
+  padding: 14px;
+  background: #061d20;
+  color: white;
+  border: 1px solid #d5b36d70;
+  border-radius: 10px;
+  outline: none;
+  font-size: 12px;
+}
+ 
+.entry-card input:focus,
+.entry-card select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 15px #f6d78b30;
+}
+ 
+.entry-card select option {
+  background: #10352e;
+}
+ 
+.entry-button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 15px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(120deg,#f6d78b,#c89b50);
+  color: #152c24;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+ 
+.entry-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 25px #f6d78b70;
+}
+ 
+.entry-error {
+  min-height: 18px;
+  color: #ffb3b3;
+  font-size: 11px;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+ 
+.entry-footer {
+  margin-top: 22px;
+  font-size: 9px;
+  color: #d5c9a6;
+  letter-spacing: 2px;
+}
+ 
+/* =================================
+   03. HEADER
+================================= */
+ 
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 40;
+  padding: 17px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #061a20b8;
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid #ffffff13;
+}
+ 
+.logo {
+  color: var(--gold);
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 2px;
+}
+ 
+.logo span {
+  font-size: 10px;
+  display: block;
+  color: #e8e4d3;
+  font-weight: 400;
+  letter-spacing: 4px;
+  margin-top: 4px;
+}
+ 
+nav {
+  display: flex;
+  gap: 25px;
+}
+ 
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+ 
+nav a:hover {
+  color: var(--gold);
+}
+ 
+.music-btn {
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  border-radius: 30px;
+  padding: 10px 15px;
+  font-size: 10px;
+}
+ 
+.music-btn:hover {
+  background: var(--gold);
+  color: var(--dark);
+}
+ 
+/* =================================
+   04. HERO
+================================= */
+ 
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 140px 20px 75px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 75%,#1b664a45,transparent 65%);
+}
+ 
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 650px;
+  height: 650px;
+  border-radius: 50%;
+  background: #f6d78b10;
+  filter: blur(90px);
+}
+ 
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+ 
+.lights {
+  position: absolute;
+  top: 90px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  padding: 0 5%;
+  pointer-events: none;
+}
+ 
+.lights span {
+  width: 9px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffe7a2;
+  box-shadow: 0 0 15px #ffe7a2;
+  animation: blink 1.5s infinite alternate;
+}
+ 
+.lights span:nth-child(2n) {
+  background: #e95465;
+  box-shadow: 0 0 15px #e95465;
+  animation-delay: .5s;
+}
+ 
+.lights span:nth-child(3n) {
+  background: #63dfb2;
+  box-shadow: 0 0 15px #63dfb2;
+  animation-delay: 1s;
+}
+ 
+@keyframes blink {
+  from { opacity: .3; }
+  to { opacity: 1; }
+}
+ 
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 6px;
+  font-size: 10px;
+  margin-bottom: 22px;
+}
+ 
+.hero h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(65px,10vw,115px);
+  color: #fff3d2;
+  text-shadow: 0 0 30px #f6d78b90;
+  font-weight: 400;
+  line-height: 1.25;
+}
+ 
+.hero h2 {
+  font-size: 15px;
+  letter-spacing: 7px;
+  margin-top: 12px;
+  color: var(--gold);
+}
+ 
+.hero p {
+  margin: 28px auto;
+  max-width: 650px;
+  color: #e4eeee;
+  line-height: 2.1;
+  font-size: 13px;
+  font-weight: 300;
+}
+ 
+.primary-btn {
+  padding: 15px 32px;
+  background: linear-gradient(120deg,#f6d78b,#c59a4f);
+  color: #192a24;
+  border: none;
+  border-radius: 40px;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 1px;
+  box-shadow: 0 0 25px #f6d78b45;
+  transition: .3s;
+}
+ 
+.primary-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 40px #f6d78b90;
+}
+ 
+.hero-tree {
+  font-size: clamp(105px,17vw,180px);
+  margin-top: 25px;
+  filter: drop-shadow(0 0 35px #f6d78b70);
+  animation: float 4s ease-in-out infinite;
+}
+ 
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+ 
+.hero-tagline {
+  color: var(--gold);
+  font-family: 'Playfair Display',serif;
+  font-style: italic;
+  font-size: 14px;
+  margin-top: 15px;
+}
+ 
+.scroll {
+  position: absolute;
+  bottom: 25px;
+  color: #ffffff80;
+  font-size: 9px;
+  letter-spacing: 4px;
+}
+ 
+/* =================================
+   05. RADIO DECORATION
+================================= */
+ 
+.radio-decoration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+  color: #e4d5ac;
+  opacity: .8;
+}
+ 
+.radio-decoration .mic {
+  font-size: 23px;
+  filter: drop-shadow(0 0 9px #f6d78b);
+}
+ 
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 28px;
+}
+ 
+.wave span {
+  display: block;
+  width: 3px;
+  border-radius: 5px;
+  background: var(--gold);
+  animation: sound 1s ease-in-out infinite alternate;
+}
+ 
+.wave span:nth-child(1) { height: 9px; }
+.wave span:nth-child(2) { height: 17px; animation-delay:.2s; }
+.wave span:nth-child(3) { height: 25px; animation-delay:.4s; }
+.wave span:nth-child(4) { height: 13px; animation-delay:.1s; }
+.wave span:nth-child(5) { height: 21px; animation-delay:.3s; }
+.wave span:nth-child(6) { height: 10px; animation-delay:.5s; }
+.wave span:nth-child(7) { height: 24px; animation-delay:.2s; }
+.wave span:nth-child(8) { height: 13px; animation-delay:.4s; }
+.wave span:nth-child(9) { height: 8px; animation-delay:.1s; }
+ 
+@keyframes sound {
+  to { transform: scaleY(.35); }
+}
+ 
+/* =================================
+   06. SECTIONS
+================================= */
+ 
+section:not(.hero) {
+  padding: 95px 8%;
+  position: relative;
+}
+ 
+.section-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+ 
+.section-heading small {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 9px;
+}
+ 
+.section-heading h2 {
+  font-family: 'Great Vibes',cursive;
+  font-size: 60px;
+  color: var(--gold);
+  margin-top: 12px;
+  font-weight: 400;
+  text-shadow: 0 0 15px #f6d78b35;
+}
+ 
+.section-heading p {
+  color: #b9cbca;
+  font-size: 12px;
+  margin-top: 12px;
+  line-height: 1.9;
+}
+ 
+/* =================================
+   07. COUNTDOWN
+================================= */
+ 
+.countdown {
+  background: linear-gradient(135deg,#103c34b5,#091d29b5);
+  border: 1px solid #f6d78b50;
+  border-radius: 25px;
+  padding: 40px 20px;
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+  box-shadow: 0 15px 45px #0003;
+}
+ 
+.countdown h3 {
+  color: var(--gold);
+  margin-bottom: 30px;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+ 
+.timer {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+ 
+.time-box {
+  min-width: 105px;
+  padding: 20px 10px;
+  background: #ffffff0c;
+  border-radius: 15px;
+  border: 1px solid #ffffff20;
+}
+ 
+.time-box strong {
+  display: block;
+  color: white;
+  font-size: 35px;
+  margin-bottom: 8px;
+}
+ 
+.time-box span {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+ 
+/* =================================
+   08. CHRISTMAS WORLD
+================================= */
+ 
+.world {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 25px;
+}
+ 
+.world-card {
+  padding: 35px 25px;
+  text-align: center;
+  background: linear-gradient(145deg,#17443b,#102832);
+  border: 1px solid #f6d78b35;
+  border-radius: 20px;
+  transition: .4s;
+  position: relative;
+  overflow: hidden;
+}
+ 
+.world-card::after {
+  content: "✦";
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  color: #f6d78b50;
+  font-size: 25px;
+}
+ 
+.world-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px #0005;
+  border-color: var(--gold);
+}
+ 
+.world-card .icon {
+  font-size: 53px;
+  margin-bottom: 20px;
+}
+ 
+.world-card h3 {
+  color: var(--gold);
+  font-family: 'Playfair Display',serif;
+  font-size: 17px;
+  margin-bottom: 15px;
+}
+ 
+.world-card p {
+  color: #c8d8d4;
+  font-size: 11px;
+  line-height: 2;
+}
+ 
+/* =================================
+   09. CHRISTMAS TREE
+================================= */
+ 
+.tree-area {
+  text-align: center;
+  padding: 45px 20px;
+  background: radial-gradient(ellipse,#1e625050,transparent 70%);
+  border-radius: 25px;
+  position: relative;
+}
+ 
+.tree {
+  font-size: 170px;
+  display: inline-block;
+  cursor: pointer;
+  animation: float 3s infinite;
+  filter: drop-shadow(0 0 30px #f6d78b70);
+  transition: .3s;
+}
+ 
+.tree:hover {
+  transform: scale(1.1);
+}
+ 
+.tree-lights {
+  font-size: 22px;
+  letter-spacing: 8px;
+  animation: blink 1s infinite alternate;
+}
+ 
+.tree-area p {
+  color: #d5e2d9;
+  font-size: 12px;
+  margin-top: 18px;
+}
+ 
+.tree-caption {
+  font-family: 'Great Vibes',cursive;
+  font-size: 35px;
+  color: var(--gold);
+  margin-top: 20px;
+}
+ 
+/* =================================
+   10. GIFTS
+================================= */
+ 
+.gift-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(165px,1fr));
+  gap: 22px;
+  max-width: 850px;
+  margin: auto;
+}
+ 
+.gift {
+  background: linear-gradient(145deg,#1a463b,#10252b);
+  border: 1px solid #f6d78b55;
+  border-radius: 18px;
+  padding: 30px 15px;
+  text-align: center;
+  transition: .4s;
+  position: relative;
+  overflow: hidden;
+}
+ 
+.gift::before {
+  content: "✦";
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  color: var(--gold);
+  opacity: .5;
+}
+ 
+.gift:hover {
+  transform: translateY(-9px) rotate(-1deg);
+  background: #20513f;
+  box-shadow: 0 10px 35px #0005;
+}
+ 
+.gift button {
+  border: none;
+  background: transparent;
+  color: white;
+}
+ 
+.gift .emoji {
+  font-size: 65px;
+  display: block;
+  margin-bottom: 15px;
+  transition: .3s;
+}
+ 
+.gift:hover .emoji {
+  transform: scale(1.15) rotate(8deg);
+}
+ 
+.gift p {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+ 
+.gift small {
+  display: block;
+  color: #c5d5cc;
+  margin-top: 8px;
+  font-size: 9px;
+}
+ 
+/* =================================
+   11. MODAL
+================================= */
+ 
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #000c;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  backdrop-filter: blur(8px);
+}
+ 
+.modal.show {
+  display: flex;
+}
+ 
+.modal-content {
+  background: linear-gradient(145deg,#17453b,#09242c);
+  border: 1px solid var(--gold);
+  border-radius: 25px;
+  max-width: 470px;
+  width: 100%;
+  padding: 45px 30px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 0 45px #f6d78b30;
+  animation: appear .4s ease;
+}
+ 
+@keyframes appear {
+  from { transform: scale(.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+ 
+.modal-content .big {
+  font-size: 75px;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 0 15px #f6d78b60);
+}
+ 
+.modal-content h3 {
+  font-family: 'Great Vibes',cursive;
+  font-size: 43px;
+  color: var(--gold);
+  margin-bottom: 18px;
+  font-weight: 400;
+}
+ 
+.modal-content p {
+  font-size: 12px;
+  line-height: 2.2;
+  color: #e0e9e3;
+}
+ 
+.modal-content .signature {
+  color: var(--gold);
+  margin-top: 20px;
+  font-family: 'Playfair Display',serif;
+  font-style: italic;
+}
+ 
+.close {
+  position: absolute;
+  right: 18px;
+  top: 15px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 25px;
+}
+ 
+/* =================================
+   12. PERSONALIZED WISH
+================================= */
+ 
+.member-wish {
+  max-width: 850px;
+  margin: auto;
+  padding: 40px 30px;
+  text-align: center;
+  border-radius: 25px;
+  border: 1px solid #f6d78b55;
+  background:
+    radial-gradient(ellipse at top,#f6d78b15,transparent 65%),
+    linear-gradient(145deg,#17443b,#0c242b);
+  box-shadow: 0 15px 50px #0003;
+}
+ 
+.member-wish .crown {
+  font-size: 45px;
+}
+ 
+.member-wish .greeting {
+  font-family: 'Great Vibes',cursive;
+  color: var(--gold);
+  font-size: 45px;
+  margin: 15px 0;
+}
+ 
+.member-wish .member-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 10px;
+}
+ 
+.member-wish .member-role {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+ 
+.member-wish .message {
+  max-width: 680px;
+  margin: auto;
+  color: #e4eee8;
+  font-size: 13px;
+  line-height: 2.2;
+}
+ 
+.member-wish .sign {
+  font-family: 'Playfair Display',serif;
+  font-style: italic;
+  color: var(--gold);
+  margin-top: 25px;
+  font-size: 13px;
+}
+ 
+.member-wish .note {
+  font-size: 10px;
+  color: #b9c9bf;
+  margin-top: 20px;
+}
+ 
+/* =================================
+   13. LETTER AT THE END
+================================= */
+ 
+.letter-box {
+  max-width: 680px;
+  margin: auto;
+  padding: 45px;
+  border-radius: 22px;
+  background:
+    linear-gradient(145deg,#f8edda,#e7d1a9);
+  color: #453727;
+  text-align: center;
+  box-shadow: 0 15px 50px #0004;
+  position: relative;
+}
+ 
+.letter-box::before {
+  content: "✦";
+  position: absolute;
+  top: 15px;
+  left: 20px;
+  font-size: 30px;
+  color: #b28b50;
+}
+ 
+.letter-box::after {
+  content: "✦";
+  position: absolute;
+  bottom: 15px;
+  right: 20px;
+  font-size: 30px;
+  color: #b28b50;
+}
+ 
+.letter-box h3 {
+  font-family: 'Great Vibes',cursive;
+  font-size: 48px;
+  margin-bottom: 18px;
+  color: #a52f3a;
+  font-weight: 400;
+}
+ 
+.letter-box p {
+  font-size: 12px;
+  line-height: 2;
+}
+ 
+.letter-box input {
+  width: 100%;
+  padding: 15px;
+  margin: 18px 0;
+  border: 1px solid #bba77d;
+  background: #fffaf0;
+  border-radius: 10px;
+  outline: none;
+  color: #453727;
+}
+ 
+.letter-box button {
+  padding: 14px 25px;
+  background: #a52f3a;
+  border: none;
+  color: white;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  transition: .3s;
+}
+ 
+.letter-box button:hover {
+  background: #76232d;
+  transform: translateY(-3px);
+}
+ 
+#letterResult {
+  display: none;
+  margin-top: 25px;
+  padding-top: 25px;
+  border-top: 1px dashed #bba77d;
+  line-height: 2.1;
+  font-size: 13px;
+  text-align: center;
+}
+ 
+.letter-sign {
+  font-family: 'Great Vibes',cursive;
+  font-size: 32px;
+  color: #a52f3a;
+  margin-top: 15px;
+}
+ 
+/* =================================
+   14. FOOTER
+================================= */
+ 
+footer {
+  background: #041217;
+  padding: 65px 20px;
+  text-align: center;
+  border-top: 1px solid #f6d78b35;
+}
+ 
+footer h2 {
+  font-family: 'Great Vibes',cursive;
+  font-size: 58px;
+  color: var(--gold);
+  font-weight: 400;
+}
+ 
+footer .footer-brand {
+  letter-spacing: 5px;
+  font-size: 11px;
+  color: #f6d78b;
+  margin: 15px 0;
+}
+ 
+footer p {
+  color: #a8bcba;
+  font-size: 10px;
+  line-height: 2.2;
+}
+ 
+.footer-wave {
+  margin: 20px auto;
+}
+ 
+/* =================================
+   15. BACK TO TOP
+================================= */
+ 
+.top-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 45;
+  border: 1px solid var(--gold);
+  background: #123e35;
+  color: var(--gold);
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 20px;
+  box-shadow: 0 0 15px #0005;
+}
+ 
+/* =================================
+   16. RESPONSIVE
+================================= */
+ 
+@media(max-width:750px) {
+ 
+  header {
+    padding: 13px 4%;
+  }
+ 
+  .logo {
+    font-size: 12px;
+  }
+ 
+  .logo span {
+    font-size: 7px;
+    letter-spacing: 2px;
+  }
+ 
+  nav {
+    gap: 10px;
+  }
+ 
+  nav a {
+    font-size: 8px;
+  }
+ 
+  .music-btn {
+    padding: 8px;
+    font-size: 8px;
+  }
+ 
+  .hero h2 {
+    font-size: 10px;
+    letter-spacing: 4px;
+  }
+ 
+  .hero p {
+    font-size: 11px;
+  }
+ 
+  section:not(.hero) {
+    padding: 70px 6%;
+  }
+ 
+  .section-heading h2 {
+    font-size: 48px;
+  }
+ 
+  .time-box {
+    min-width: 70px;
+  }
+ 
+  .time-box strong {
+    font-size: 25px;
+  }
+ 
+  .letter-box {
+    padding: 35px 22px;
+  }
+ 
+  .entry-card {
+    padding: 35px 22px;
+  }
+ 
+  .entry-card h1 {
+    font-size: 45px;
+  }
+ 
+  .member-wish {
+    padding: 35px 20px;
+  }
+ 
+}
+ 
+@media(max-width:420px) {
+  nav {
+    gap: 7px;
+  }
+ 
+  nav a {
+    font-size: 7px;
+  }
+ 
+  .logo {
+    letter-spacing: 1px;
+  }
+}
+ 
+ 
+ 
+/* =================================
+   17. CHRISTMAS LUXE ENHANCEMENTS
+   Ánh sáng, kim tuyến và chi tiết phát thanh mùa lễ hội.
+================================= */
+body::before {
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  opacity:.22;
+  background-image: radial-gradient(circle at 15% 20%,#fff4c7 0 1px,transparent 2px),
+    radial-gradient(circle at 82% 35%,#f6d78b 0 1px,transparent 2px),
+    radial-gradient(circle at 55% 82%,#d8fff0 0 1px,transparent 2px);
+  background-size: 170px 190px,230px 210px,280px 260px;
+  animation: shimmerDrift 22s linear infinite;
+}
+@keyframes shimmerDrift { to { background-position:170px 190px,-230px 210px,280px -260px; } }
+.entry-card, .countdown, .world-card, .gift, .member-wish, .letter-box {
+  box-shadow:0 18px 55px #0005, 0 0 28px #f6d78b12, inset 0 1px #fff2;
+}
+.entry-card { border-radius:30px; background:radial-gradient(circle at 50% 0,#f6d78b20,transparent 42%),linear-gradient(145deg,#1a5143,#09242b); }
+.entry-symbol { animation: christmasFloat 3.8s ease-in-out infinite; }
+@keyframes christmasFloat { 50% { transform:translateY(-7px) rotate(4deg); } }
+.hero h1 { text-shadow:0 0 18px #f6d78b70,0 0 55px #f6d78b35; }
+.hero-tree { filter:drop-shadow(0 0 24px #f6d78b80) drop-shadow(0 0 55px #4bd6a755); }
+.world-card, .gift { backdrop-filter:blur(8px); }
+.world-card:hover, .gift:hover { box-shadow:0 18px 45px #0007,0 0 25px #f6d78b28; }
+.gift { border-radius:22px; background:linear-gradient(145deg,#1b5142,#0c2730 75%); }
+.gift button { width:100%; min-height:145px; }
+.gift .emoji { filter:drop-shadow(0 0 12px #f6d78b40); }
+.member-wish { position:relative; overflow:hidden; background:radial-gradient(ellipse at 50% 0,#f6d78b22,transparent 55%),linear-gradient(145deg,#17443b,#0c242b); }
+.member-wish::before,.member-wish::after { content:"✦";position:absolute;color:#f6d78b55;font-size:42px; }
+.member-wish::before {left:24px;top:18px}.member-wish::after {right:24px;bottom:18px}
+.letter-box { max-width:760px; padding:58px 48px; border:1px solid #fff5d7; background:radial-gradient(circle at 10% 10%,#fff9e8,transparent 35%),linear-gradient(145deg,#fbf0dc,#e8d1a6); }
+.letter-box .letter-seal { width:52px;height:52px;display:grid;place-items:center;margin:0 auto 14px;border-radius:50%;background:#a52f3a;color:#fff1c9;font-size:25px;box-shadow:0 0 0 6px #a52f3a18,0 5px 18px #6c202944; }
+.letter-greeting { color:#a52f3a;font:italic 27px 'Playfair Display',serif;margin:14px 0 18px; }
+.letter-message { max-width:590px;margin:auto;color:#514332;font-size:13px;line-height:2.25; }
+.letter-box .letter-sign { margin-top:24px; }
+.letter-postmark { margin-top:25px;color:#987e57;font-size:8px;letter-spacing:3px; }
+.modal-content { background:radial-gradient(circle at 50% 0,#f6d78b20,transparent 45%),linear-gradient(145deg,#1b5142,#09242c); }
+.modal-content p { white-space:pre-line; }
+.radio-stamp { display:inline-flex;align-items:center;gap:9px;border:1px solid #f6d78b55;border-radius:30px;padding:8px 15px;color:#f6d78b;font-size:9px;letter-spacing:2px;margin-top:18px;background:#061a2055; }
+@media(max-width:750px) {
+  .letter-box { padding:42px 24px; }
+  .letter-greeting { font-size:23px; }
+  .letter-message { font-size:12px; }
+  .member-wish::before {left:10px;top:8px}.member-wish::after {right:10px;bottom:8px}
+}
+ 
+ 
+ 
+/* =================================
+   18. FLUID RESPONSIVE LAYOUT
+   Tự co giãn thiệp, hộp quà và cửa sổ lời chúc
+   theo màn hình điện thoại, máy tính bảng và desktop.
+================================= */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+ 
+img, canvas, video, iframe {
+  max-width: 100%;
+}
+ 
+section, .world, .gift-grid, .member-wish, .letter-box {
+  min-width: 0;
+  width: 100%;
+}
+ 
+.gift-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: clamp(12px, 2.2vw, 22px);
+  padding-inline: clamp(0px, 1vw, 10px);
+}
+ 
+.gift {
+  min-width: 0;
+  width: 100%;
+  padding: clamp(16px, 2.5vw, 30px) clamp(10px, 1.5vw, 15px);
+  overflow-wrap: anywhere;
+}
+ 
+.gift button {
+  display: block;
+  min-width: 0;
+  min-height: clamp(112px, 14vw, 145px);
+  padding: 8px 4px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+ 
+.gift .emoji {
+  font-size: clamp(40px, 6vw, 65px);
+  line-height: 1.2;
+  margin-bottom: clamp(8px, 1.5vw, 15px);
+}
+ 
+.gift p {
+  font-size: clamp(9px, 1vw, 10px);
+  letter-spacing: clamp(1px, .2vw, 2px);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+ 
+.gift small {
+  font-size: clamp(9px, .95vw, 10px);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+ 
+/* Hộp quà bật lên luôn nằm gọn trong vùng nhìn thấy */
+.modal {
+  padding: max(10px, env(safe-area-inset-top))
+           max(10px, env(safe-area-inset-right))
+           max(10px, env(safe-area-inset-bottom))
+           max(10px, env(safe-area-inset-left));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  align-items: center;
+}
+ 
+.modal-content {
+  width: min(100%, 470px);
+  max-width: 100%;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: clamp(24px, 5vw, 45px) clamp(16px, 5vw, 30px);
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+ 
+.modal-content .big {
+  font-size: clamp(46px, 12vw, 75px);
+  margin-bottom: clamp(10px, 3vw, 20px);
+}
+ 
+.modal-content h3 {
+  font-size: clamp(30px, 8vw, 43px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+ 
+.modal-content p {
+  font-size: clamp(11px, 2.8vw, 12px);
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+ 
+.modal-content .signature {
+  overflow-wrap: anywhere;
+}
+ 
+.close {
+  position: sticky;
+  float: right;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  margin: -8px -5px 0 8px;
+  padding: 2px 6px;
+}
+ 
+.letter-box {
+  max-width: min(760px, 100%);
+  width: 100%;
+  padding: clamp(24px, 5vw, 58px) clamp(16px, 5vw, 48px);
+  overflow-wrap: anywhere;
+}
+ 
+.letter-greeting {
+  font-size: clamp(24px, 6vw, 27px);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+ 
+.letter-message {
+  width: 100%;
+  font-size: clamp(11px, 2.7vw, 13px);
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+ 
+.member-wish {
+  padding: clamp(24px, 5vw, 40px) clamp(14px, 4vw, 30px);
+  overflow-wrap: anywhere;
+}
+ 
+@media (max-width: 600px) {
+  .gift-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .gift {
+    border-radius: 16px;
+    padding: 14px 9px;
+  }
+  .gift button {
+    min-height: 112px;
+  }
+  .modal {
+    align-items: center;
+  }
+  .modal-content {
+    border-radius: 18px;
+  }
+  .letter-box {
+    border-radius: 20px;
+  }
+}
+ 
+@media (max-width: 360px) {
+  .gift-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 300px;
+  }
+  .gift button {
+    min-height: 100px;
+  }
+  .modal-content {
+    padding: 22px 14px;
+  }
+}
+ 
+@media (max-height: 520px) and (orientation: landscape) {
+  .modal {
+    align-items: flex-start;
+  }
+  .modal-content {
+    margin-block: 4px;
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+    padding-block: 18px;
+  }
+  .modal-content .big {
+    font-size: 42px;
+    margin-bottom: 8px;
+  }
+  .modal-content h3 {
+    font-size: 30px;
+    margin-bottom: 10px;
+  }
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+  .gift, .gift .emoji, .modal-content {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+ 
+ 
+/* =================================
+   14. EOY PREMIUM EXPERIENCE LAYER
+================================= */
+:root { --glass: rgba(8,31,34,.72); --line: rgba(246,215,139,.24); --soft-shadow: 0 24px 70px rgba(0,0,0,.28); }
+body { isolation: isolate; }
+.reading-progress { position:fixed; inset:0 auto auto 0; height:3px; width:0; z-index:500; background:linear-gradient(90deg,#c18a45,#fff0b7,#78d6b2); box-shadow:0 0 14px #f6d78b99; transition:width .08s linear; }
+header { transition:padding .3s ease,background .3s ease,box-shadow .3s ease; }
+header.scrolled { padding-top:10px; padding-bottom:10px; background:rgba(4,20,26,.92); box-shadow:0 12px 35px rgba(0,0,0,.24); }
+nav a { position:relative; padding:8px 0; }
+nav a::after { content:""; position:absolute; left:0; right:100%; bottom:0; height:1px; background:var(--gold); transition:right .25s ease; }
+nav a:hover::after, nav a.active::after { right:0; }
+nav a.active { color:var(--gold); }
+.menu-toggle { display:none; border:1px solid var(--line); background:transparent; color:var(--gold); border-radius:10px; padding:9px 12px; font-size:18px; }
+.snow-toggle { position:fixed; left:22px; bottom:24px; z-index:80; width:43px; height:43px; border-radius:50%; border:1px solid #f6d78b88; color:var(--gold); background:rgba(7,30,34,.82); backdrop-filter:blur(12px); box-shadow:0 8px 25px #0005; font-size:19px; transition:.25s; }
+.snow-toggle:hover { transform:translateY(-4px) rotate(20deg); background:#174a3d; }
+.world-card,.countdown,.tree-area,.gift,.member-wish,.letter-box { box-shadow:var(--soft-shadow); }
+.world-card,.gift,.member-wish,.letter-box,.countdown { backdrop-filter:blur(12px); }
+.world-card::before,.gift::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(115deg,transparent 20%,#fff2 45%,transparent 70%); transform:translateX(-130%); transition:transform .8s ease; }
+.world-card:hover::before,.gift:hover::after { transform:translateX(130%); }
+.gift { min-width:0; }
+.gift button { width:100%; min-height:125px; }
+.tree { text-shadow:0 0 35px #f6d78b55; }
+.tree:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible { outline:2px solid #ffe9a8; outline-offset:4px; }
+.reveal-ready { opacity:0; transform:translateY(24px); transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal-ready.is-visible { opacity:1; transform:translateY(0); }
+.modal-content { max-height:min(88vh,760px); overflow-y:auto; }
+#modalText { white-space:pre-line; }
+.entry-card,.letter-box,.member-wish { overflow-wrap:anywhere; }
+@media(max-width:900px) { header { padding-left:5%; padding-right:5%; gap:12px; } nav { gap:14px; } nav a { font-size:9px; } }
+@media(max-width:720px) {
+ header { flex-wrap:wrap; padding:12px 5%; }
+ .logo { font-size:14px; } .logo span { font-size:8px; letter-spacing:3px; }
+ .menu-toggle { display:inline-flex; align-items:center; justify-content:center; margin-left:auto; }
+ header nav { display:none; order:4; width:100%; padding:12px 4px 5px; flex-direction:column; gap:0; border-top:1px solid #ffffff18; }
+ header nav.open { display:flex; } header nav a { padding:12px 4px; font-size:11px; }
+ .music-btn { padding:9px 11px; font-size:9px; }
+ .hero { padding-top:150px; } .hero h2 { font-size:11px; letter-spacing:4px; } .hero p { font-size:12px; }
+ section:not(.hero) { padding:72px 5%; } .section-heading h2 { font-size:49px; }
+ .timer { gap:10px; } .time-box { min-width:calc(50% - 8px); } .time-box strong { font-size:29px; }
+ .gift-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; } .gift { padding:23px 10px; } .gift .emoji { font-size:52px; }
+ .member-wish { padding:32px 20px; } .member-wish .message { font-size:12px; }
+ .letter-box { padding:38px 22px; } .letter-box h3 { font-size:41px; }
+ .snow-toggle { left:14px; bottom:16px; width:39px; height:39px; }
+}
+@media(max-width:390px) { .music-btn { width:100%; order:5; } .gift-grid { grid-template-columns:1fr 1fr; } .entry-card { padding:38px 22px; } .entry-card h1 { font-size:47px; } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } .reveal-ready { opacity:1; transform:none; } }
+ 
+</style>
+</head>
+ 
+<body>
+<div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+ 
+<div class="background"></div>
+<div class="stars"></div>
+<div class="aurora"></div>
+ 
+<canvas id="snowCanvas"></canvas>
+ 
+ 
+<!-- =================================
+     01. EOY MEMBER ENTRY
+================================= -->
+ 
+<div class="entry-screen" id="entryScreen">
+ 
+  <div class="entry-card">
+ 
+    <div class="entry-symbol">🎄</div>
+ 
+    <div class="eyebrow">
+      ECHOES OF YOUTH
+    </div>
+ 
+    <h1>Welcome to EOY</h1>
+ 
+    <p class="description">
+      Mỗi thành viên là một thanh âm riêng,
+      cùng hòa chung trong bản nhạc mang tên EOY.
+      <br>
+      Hãy nhập đúng họ tên và ban của mình để mở khóa
+      lời chúc cùng những món quà Giáng Sinh được chuẩn bị riêng cho bạn.
+    </p>
+ 
+    <form id="memberForm">
+ 
+      <label for="memberName">
+        ✦ HỌ VÀ TÊN CỦA BẠN
+      </label>
+ 
+      <input
+        type="text"
+        id="memberName"
+        placeholder="Nhập họ và tên..."
+        autocomplete="off"
+        required
+      >
+ 
+      <label for="memberDepartment">
+        ✦ BAN / CHỨC VỤ
+      </label>
+ 
+      <select id="memberDepartment" required>
+ 
+        <option value="">-- Chọn ban / chức vụ --</option>
+ 
+        <option value="GV phụ trách CLB">
+          Giáo viên phụ trách CLB
+        </option>
+ 
+        <option value="Ban chủ nhiệm - Phát Thanh">
+          Ban chủ nhiệm - Phát Thanh
+        </option>
+ 
+        <option value="Ban chủ nhiệm - Đối nội/Đối ngoại">
+          Ban chủ nhiệm - Đối nội/Đối ngoại
+        </option>
+ 
+        <option value="Ban chủ nhiệm - Truyền Thông">
+          Ban chủ nhiệm - Truyền Thông
+        </option>
+ 
+        <option value="Ban chủ nhiệm - Viết Lời">
+          Ban chủ nhiệm - Viết Lời
+        </option>
+ 
+        <option value="Ban Phát Thanh">
+          Ban Phát Thanh
+        </option>
+ 
+        <option value="Ban Đối nội/Đối ngoại">
+          Ban Đối nội/Đối ngoại
+        </option>
+ 
+        <option value="Ban Truyền Thông">
+          Ban Truyền Thông
+        </option>
+ 
+      </select>
+ 
+      <button class="entry-button" type="submit">
+        OPEN MY CHRISTMAS GIFT ✨
+      </button>
+ 
+      <div class="entry-error" id="entryError"></div>
+ 
+    </form>
+ 
+    <div class="entry-footer">
+      MERRY CHRISTMAS • EOY 2026
+    </div>
+ 
+  </div>
+ 
+</div>
+ 
+ 
+<!-- =================================
+     02. HEADER
+================================= -->
+ 
+<header>
+ 
+  <div class="logo">
+    🎄 EOY CHRISTMAS
+    <span>ECHOES OF YOUTH</span>
+  </div>
+ 
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Mở menu" aria-expanded="false">☰</button>
+  <nav id="siteNav">
+    <a href="#home">HOME</a>
+    <a href="#countdown">COUNTDOWN</a>
+    <a href="#world">WORLD</a>
+    <a href="#tree">TREE</a>
+    <a href="#gifts">GIFTS</a>
+    <a href="#letter">LETTER</a>
+  </nav>
+ 
+  <button class="music-btn" id="musicBtn" type="button" onclick="toggleMusic()" aria-pressed="false" aria-label="Bật hoặc tắt nhạc nền">
+    ♫ MUSIC OFF
+  </button>
+ 
+</header>
+ 
+ 
+<!-- =================================
+     03. HERO
+================================= -->
+ 
+<section class="hero" id="home">
+ 
+  <div class="lights">
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+  </div>
+ 
+  <div class="hero-content">
+ 
+    <div class="eyebrow">
+      ✦ A SEASON OF LOVE AND MAGIC ✦
+    </div>
+ 
+    <h1>Christmas Wonderland</h1>
+ 
+    <h2>EOY • ECHOES OF YOUTH</h2>
+ 
+    <p>
+      Khi những thanh âm mùa đông khẽ ngân lên,
+      khi ánh đèn Giáng Sinh thắp sáng những con đường,
+      cũng là lúc một mùa yêu thương lại về.
+      <br><br>
+      Giữa muôn vàn thanh âm của tuổi trẻ,
+      mỗi thành viên EOY chính là một giai điệu đặc biệt,
+      cùng viết nên bản hòa ca mang tên thanh xuân.
+      <br>
+      Giáng Sinh này, hãy cùng nhau lưu giữ những khoảnh khắc
+      thật đẹp dưới mái nhà chung EOY!
+    </p>
+ 
+    <button class="primary-btn"
+      onclick="document.getElementById('world').scrollIntoView()">
+      EXPLORE THE MAGIC ✨
+    </button>
+ 
+    <div class="hero-tree">🎄</div>
+ 
+    <div class="hero-tagline" id="heroTagline">
+      "Every voice tells a story, every moment creates a memory."
+    </div>
+    <div class="radio-stamp">🎙 EOY CHRISTMAS BROADCAST • SPECIAL EDITION</div>
+ 
+    <div class="radio-decoration">
+ 
+      <span class="mic">🎙️</span>
+ 
+      <div class="wave">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+      </div>
+ 
+      <span style="font-size:10px;letter-spacing:3px">
+        EOY ON AIR
+      </span>
+ 
+    </div>
+ 
+  </div>
+ 
+  <div class="scroll">
+    SCROLL TO DISCOVER ↓
+  </div>
+ 
+</section>
+ 
+ 
+<!-- =================================
+     04. COUNTDOWN
+================================= -->
+ 
+<section id="countdown">
+ 
+  <div class="section-heading">
+ 
+    <small>COUNTING DOWN TO THE MAGIC</small>
+ 
+    <h2>Christmas is Coming</h2>
+ 
+    <p>
+      Một mùa Giáng Sinh nữa đang đến gần.
+      Cùng đếm ngược đến ngày hội của yêu thương!
+    </p>
+ 
+  </div>
+ 
+  <div class="countdown">
+ 
+    <h3>🎅 MERRY CHRISTMAS 2026 🎅</h3>
+ 
+    <div class="timer">
+ 
+      <div class="time-box">
+        <strong id="days">00</strong>
+        <span>DAYS</span>
+      </div>
+ 
+      <div class="time-box">
+        <strong id="hours">00</strong>
+        <span>HOURS</span>
+      </div>
+ 
+      <div class="time-box">
+        <strong id="minutes">00</strong>
+        <span>MINUTES</span>
+      </div>
+ 
+      <div class="time-box">
+        <strong id="seconds">00</strong>
+        <span>SECONDS</span>
+      </div>
+ 
+    </div>
+ 
+  </div>
+ 
+</section>
+ 
+ 
+<!-- =================================
+     05. CHRISTMAS WORLD
+================================= -->
+ 
+<section id="world">
+ 
+  <div class="section-heading">
+ 
+    <small>DISCOVER THE WONDERLAND</small>
+ 
+    <h2>A Magical Christmas</h2>
+ 
+    <p>
+      Bốn sắc màu, một mùa lễ hội,
+      hàng ngàn điều kỳ diệu đang chờ đón.
+    </p>
+ 
+  </div>
+ 
+  <div class="world">
+ 
+    <div class="world-card">
+ 
+      <div class="icon">👑</div>
+ 
+      <h3>Luxury Christmas</h3>
+ 
+      <p>
+        Ánh vàng lấp lánh, sắc đỏ nồng ấm,
+        vẻ đẹp sang trọng và tinh tế
+        của mùa lễ hội.
+      </p>
+ 
+    </div>
+ 
+    <div class="world-card">
+ 
+      <div class="icon">🏰</div>
+ 
+      <h3>Winter Fairytale</h3>
+ 
+      <p>
+        Lâu đài tuyết trắng, những con đường
+        phủ tuyết và thế giới cổ tích
+        huyền ảo trong đêm đông.
+      </p>
+ 
+    </div>
+ 
+    <div class="world-card">
+ 
+      <div class="icon">🧸</div>
+ 
+      <h3>Cute Christmas</h3>
+ 
+      <p>
+        Những chú tuần lộc đáng yêu,
+        người tuyết ngộ nghĩnh và những
+        món quà ngập tràn niềm vui.
+      </p>
+ 
+    </div>
+ 
+    <div class="world-card">
+ 
+      <div class="icon">🌌</div>
+ 
+      <h3>Midnight Christmas</h3>
+ 
+      <p>
+        Bầu trời đêm đầy sao, ánh cực quang
+        và những khoảnh khắc nhiệm màu
+        giữa mùa đông.
+      </p>
+ 
+    </div>
+ 
+  </div>
+ 
+</section>
+ 
+ 
+<!-- =================================
+     06. CHRISTMAS TREE
+================================= -->
+ 
+<section id="tree">
+ 
+  <div class="section-heading">
+ 
+    <small>THE HEART OF CHRISTMAS</small>
+ 
+    <h2>Our Christmas Tree</h2>
+ 
+    <p>
+      Dưới ánh đèn cây thông, mỗi điều ước
+      đều xứng đáng được nâng niu.
+    </p>
+ 
+  </div>
+ 
+  <div class="tree-area">
+ 
+    <div class="tree-lights">
+      ✨ 🔴 ✨ 🟡 ✨
+    </div>
+ 
+    <div class="tree" onclick="treeWish()">
+      🎄
+    </div>
+ 
+    <div class="tree-lights">
+      🟡 ✨ 🔴 ✨ 🟡
+    </div>
+ 
+    <div class="tree-caption">
+      A little wish, a little magic...
+    </div>
+ 
+    <p>
+      Chạm vào cây thông để nhận một điều ước Giáng Sinh!
+    </p>
+ 
+  </div>
+ 
+</section>
+ 
+ 
+<!-- =================================
+     07. CHRISTMAS GIFTS
+================================= -->
+ 
+<section id="gifts">
+ 
+  <div class="section-heading">
+ 
+    <small>OPEN YOUR SURPRISE</small>
+ 
+    <h2>Christmas Gifts</h2>
+ 
+    <p>
+      Mỗi hộp quà là một thanh âm yêu thương được gói ghém,
+      một lời nhắn nhỏ dành riêng cho người đang khám phá khu vườn Giáng Sinh này.
+      <br>
+      Chọn một món quà, mở ra và đón nhận bất ngờ nhé!
+    </p>
+ 
+  </div>
+ 
+  <div class="gift-grid">
+ 
+    <div class="gift">
+      <button onclick="openGift(0)">
+        <span class="emoji">🎁</span>
+        <p>GIFT NUMBER 01</p>
+        <small>Open your happiness</small>
+      </button>
+    </div>
+ 
+    <div class="gift">
+      <button onclick="openGift(1)">
+        <span class="emoji">🎀</span>
+        <p>GIFT NUMBER 02</p>
+        <small>Open your memories</small>
+      </button>
+    </div>
+ 
+    <div class="gift">
+      <button onclick="openGift(2)">
+        <span class="emoji">🎄</span>
+        <p>GIFT NUMBER 03</p>
+        <small>Open your dreams</small>
+      </button>
+    </div>
+ 
+    <div class="gift">
+      <button onclick="openGift(3)">
+        <span class="emoji">⭐</span>
+        <p>GIFT NUMBER 04</p>
+        <small>Open your hope</small>
+      </button>
+    </div>
+ 
+    <div class="gift">
+      <button onclick="openGift(4)">
+        <span class="emoji">🧸</span>
+        <p>GIFT NUMBER 05</p>
+        <small>A little warmth</small>
+      </button>
+    </div>
+ 
+    <div class="gift">
+      <button onclick="openGift(5)">
+        <span class="emoji">🔔</span>
+        <p>GIFT NUMBER 06</p>
+        <small>A little surprise</small>
+      </button>
+    </div>
+ 
+    <div class="gift">
+      <button onclick="openGift(6)">
+        <span class="emoji">💌</span>
+        <p>GIFT NUMBER 07</p>
+        <small>Words from the heart</small>
+      </button>
+    </div>
+ 
+    <div class="gift">
+      <button onclick="openGift(7)">
+        <span class="emoji">🌟</span>
+        <p>GIFT NUMBER 08</p>
+        <small>One more wish</small>
+      </button>
+    </div>
+ 
+  </div>
+ 
+</section>
+ 
+ 
+<!-- =================================
+     08. PERSONALIZED MEMBER WISH
+================================= -->
+ 
+<section id="personalWish">
+ 
+  <div class="section-heading">
+ 
+    <small>A SPECIAL MESSAGE FOR YOU</small>
+ 
+    <h2>To Our EOY Family</h2>
+ 
+    <p>
+      Mỗi thành viên là một màu sắc riêng,
+      mỗi người đều có một câu chuyện đáng nhớ.
+      <br>
+      Và hôm nay, món quà này dành riêng cho bạn!
+    </p>
+ 
+  </div>
+ 
+  <div class="member-wish">
+ 
+    <div class="crown">🎙️✨</div>
+ 
+    <div class="greeting">
+      Merry Christmas!
+    </div>
+ 
+    <div class="member-name" id="wishName">
+      EOY Member
+    </div>
+ 
+    <div class="member-role" id="wishRole">
+      ECHOES OF YOUTH
+    </div>
+ 
+    <div class="message" id="wishMessage">
+      Một mùa Giáng Sinh an lành đang chờ đón bạn.
+    </div>
+ 
+    <div class="sign">
+      With love, EOY Christmas 2026 ❤️
+    </div>
+ 
+    <div class="note">
+      A UNIQUE VOICE • A SPECIAL STORY • ONE EOY FAMILY
+    </div>
+ 
+  </div>
+ 
+</section>
+ 
+ 
+<!-- =================================
+     09. CHRISTMAS LETTER AT THE END
+================================= -->
+ 
+<section id="letter">
+ 
+  <div class="section-heading">
+ 
+    <small>WORDS FROM THE HEART</small>
+ 
+    <h2>A Christmas Letter</h2>
+ 
+    <p>
+      Trước khi khép lại chuyến du hành mùa đông,
+      EOY gửi bạn một lá thư nhỏ – riêng tư, ấm áp và đầy trân trọng.
+    </p>
+ 
+  </div>
+ 
+  <div class="letter-box">
+ 
+    <h3>Dear Someone...</h3>
+ 
+    <p id="letterIntro">
+      Một lá thư nhỏ khép lại hành trình khám phá Christmas Wonderland.
+      Đây là lời nhắn được chuẩn bị riêng cho mỗi thành viên EOY.
+    </p>
+ 
+    <div class="letter-seal">✉</div>
+    <div id="letterGreeting" class="letter-greeting">Dear EOY Family,</div>
+    <div id="letterMessage" class="letter-message">
+      Chúc bạn một mùa Giáng Sinh bình yên, ấm áp và ngập tràn những điều đẹp đẽ.
+    </div>
+    <div class="letter-sign">With love, EOY Christmas 2026 ❤️</div>
+    <div class="letter-postmark">EOY • ON AIR WITH LOVE • DECEMBER 2026</div>
+ 
+  </div>
+ 
+</section>
+ 
+ 
+<!-- =================================
+     10. FOOTER
+================================= -->
+ 
+<footer>
+ 
+  <h2>Merry Christmas!</h2>
+ 
+  <div class="footer-brand">
+    EOY • ECHOES OF YOUTH
+  </div>
+ 
+  <div class="radio-decoration footer-wave">
+ 
+    <span class="mic">🎙️</span>
+ 
+    <div class="wave">
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+    </div>
+ 
+    <span style="font-size:10px;letter-spacing:3px">
+      ON AIR WITH LOVE
+    </span>
+ 
+  </div>
+ 
+  <p>
+    May your days be filled with love, warmth and happiness.
+    <br>
+    Mong rằng những thanh âm đẹp nhất của tuổi trẻ
+    sẽ còn vang mãi trong ký ức mỗi chúng ta.
+    <br><br>
+    CHRISTMAS WONDERLAND 2026
+    <br>
+    CLB PHÁT THANH EOY – THPT CAM ĐƯỜNG
+    <br><br>
+    Made with ❤️ and a little Christmas magic.
+  </p>
+ 
+</footer>
+ 
+ 
+<button class="snow-toggle" id="snowToggle" type="button" aria-pressed="true" aria-label="Tắt hiệu ứng tuyết">❄</button>
+ 
+<button class="top-btn"
+  onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  ↑
+</button>
+ 
+ 
+<!-- =================================
+     11. GIFT MODAL
+================================= -->
+ 
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="closeOutside(event)">
+ 
+  <div class="modal-content">
+ 
+    <button class="close" aria-label="Đóng hộp quà" onclick="closeModal()">×</button>
+ 
+    <div class="big" id="modalEmoji">🎁</div>
+ 
+    <h3 id="modalTitle">A Special Gift</h3>
+ 
+    <p id="modalText"></p>
+ 
+    <div class="signature">
+      With love, from EOY ❤️
+    </div>
+ 
+    <br>
+ 
+    <button class="primary-btn" onclick="closeModal()">
+      THANK YOU ❤️
+    </button>
+ 
+  </div>
+ 
+</div>
+ 
+ 
+<script>
+ 
+/* =================================
+   01. MEMBER DATA
+   Mỗi người có một lời chúc riêng.
+================================= */
+ 
+let currentMemberKey = null;
+ 
+const members = {
+ 
+  "Đặng Hoài Thu": {
+    department: "GV phụ trách CLB",
+    role: "GIÁO VIÊN PHỤ TRÁCH CLB",
+    message:
+    "Cô Hoài Thu thân mến, giữa rất nhiều điều làm nên EOY hôm nay, chúng em luôn trân trọng sự đồng hành và niềm tin cô đã dành cho CLB từ những ngày đầu tiên. Không chỉ là người định hướng, cô còn tiếp thêm cho chúng em sự tự tin để thử sức, trưởng thành và biến những ý tưởng đầu tiên thành những chương trình có ý nghĩa. Đặc biệt, trong hành trình đồng hành cùng đội tuyển học sinh giỏi Địa lí, mong cô luôn giữ được sức khỏe, sự nhiệt huyết và thật nhiều niềm vui bên những học trò đang nỗ lực từng ngày. Chúc cô một mùa Giáng Sinh an lành, ấm áp bên gia đình; mong mọi tâm huyết cô trao đi đều được hồi đáp bằng những kết quả đáng tự hào và thật nhiều yêu thương.",
+ 
+    gift: "Dành tặng cô Đặng Hoài Thu"
+  },
+ 
+  "Đặng Thị Thu Trang": {
+    department: "Ban chủ nhiệm - Phát Thanh",
+    role: "PHÓ CHỦ NHIỆM CLB • TRƯỞNG BAN PHÁT THANH",
+    message:
+    "Là người đứng sau những chương trình phát thanh và những thanh âm vang lên dưới mái trường, bạn đã góp phần tạo nên linh hồn đặc biệt của EOY. Chúc bạn trong mùa Giáng Sinh này luôn giữ được sự nhiệt huyết, bản lĩnh và tình yêu dành cho từng chương trình. Mong rằng mỗi lần cầm micro là một lần bạn tự tin hơn, mỗi chương trình hoàn thành lại là một dấu ấn đáng tự hào. Chúc người giữ nhịp thanh âm của EOY có một mùa Noel rực rỡ và một hành trình mới đầy cảm hứng!",
+ 
+    gift: "A special gift for Thu Trang"
+  },
+ 
+  "Đại Hà Anh": {
+    department: "Ban chủ nhiệm - Đối nội/Đối ngoại",
+    role: "PHÓ CHỦ NHIỆM CLB • TRƯỞNG BAN ĐỐI NỘI/ĐỐI NGOẠI",
+    message:
+    "Đằng sau một tập thể gắn kết luôn cần những người biết kết nối, sẻ chia và giữ cho mọi người cùng hướng về một mục tiêu. Chúc bạn luôn có đủ sự tinh tế để thấu hiểu, đủ bản lĩnh để dẫn dắt và đủ kiên nhẫn để vun đắp những mối quan hệ đẹp. Mong rằng mỗi cuộc gặp gỡ, mỗi lần kết nối và mỗi dấu mốc của EOY đều mang đến cho bạn những trải nghiệm đáng giá. Giáng Sinh vui vẻ nhé, người giữ những nhịp cầu kết nối của đại gia đình EOY!",
+ 
+    gift: "A special gift for Hà Anh"
+  },
+ 
+  "Nguyễn Thị Hồng": {
+    department: "Ban chủ nhiệm - Truyền Thông",
+    role: "PHÓ CHỦ NHIỆM CLB • TRƯỞNG BAN TRUYỀN THÔNG",
+    message:
+    "Một hình ảnh đẹp có thể lưu giữ một khoảnh khắc, một bài viết hay có thể kể lại cả một câu chuyện. Chúc bạn luôn có thật nhiều ý tưởng sáng tạo, đôi mắt tinh tế để nhận ra những điều đẹp đẽ và đôi tay đủ kiên trì để biến chúng thành những sản phẩm đáng tự hào. Mong rằng những dấu ấn bạn tạo nên sẽ giúp EOY được nhiều người biết đến, yêu mến và ghi nhớ. Chúc người kể chuyện bằng hình ảnh và con chữ có một mùa Noel lung linh như chính những ý tưởng của mình!",
+ 
+    gift: "A special gift for Nguyễn Thị Hồng"
+  },
+ 
+  "Phạm Phương Linh": {
+    department: "Ban chủ nhiệm - Viết Lời",
+    role: "PHÓ CHỦ NHIỆM CLB • TRƯỞNG BAN VIẾT LỜI",
+    message:
+    "Có những cảm xúc không dễ diễn tả, nhưng chỉ cần đặt đúng câu chữ, chúng có thể chạm đến trái tim của rất nhiều người. Chúc bạn luôn giữ được một tâm hồn giàu cảm xúc, một trí tưởng tượng phong phú và một nguồn cảm hứng không bao giờ cạn. Mong rằng từng lời dẫn, từng kịch bản bạn viết sẽ tiếp tục mang đến những câu chuyện đẹp, những thông điệp ý nghĩa và những khoảnh khắc đáng nhớ. Chúc người chắp bút cho thanh âm EOY có một mùa Giáng Sinh thật dịu dàng và đầy cảm hứng!",
+ 
+    gift: "A special gift for Phương Linh"
+  },
+ 
+  "Nguyễn Thị Hồng Vân": {
+    department: "Ban Phát Thanh",
+    role: "THÀNH VIÊN BAN PHÁT THANH",
+    message:
+    "Mỗi chương trình phát thanh là một cơ hội để giọng nói của bạn mang đến niềm vui, năng lượng và những thông điệp tích cực cho mọi người. Chúc bạn luôn tự tin trước micro, không ngừng tiến bộ và tìm thấy niềm vui trong từng buổi trực, từng lần lên sóng. Mong rằng bạn sẽ có thêm thật nhiều trải nghiệm đáng nhớ, những người đồng đội tuyệt vời và những chương trình khiến bản thân tự hào. Hãy tiếp tục để giọng nói của mình trở thành một phần thật đẹp trong thanh xuân EOY nhé!",
+ 
+    gift: "A special gift for Hồng Vân"
+  },
+ 
+  "Đỗ Ngọc Minh Minh": {
+    department: "Ban Phát Thanh",
+    role: "THÀNH VIÊN BAN PHÁT THANH",
+    message:
+    "Phía sau mỗi phút phát thanh chỉn chu là sự tập trung, trách nhiệm và rất nhiều cố gắng thầm lặng. Chúc bạn luôn giữ được tinh thần chủ động, sự chỉn chu trong công việc và niềm yêu thích dành cho những thanh âm của EOY. Mong rằng mỗi ngày hoạt động cùng CLB sẽ giúp bạn khám phá thêm những khả năng mới, trở nên tự tin hơn và có thêm nhiều kỷ niệm đáng nhớ. Chúc bạn có một mùa đông ấm áp, một mùa Noel tràn đầy niềm vui và một năm mới thật nhiều bước tiến!",
+ 
+    gift: "A special gift for Minh Minh"
+  },
+ 
+  "Nguyễn Phương Vy": {
+    department: "Ban Viết Lời",
+    role: "THÀNH VIÊN BAN VIẾT LỜI",
+    message:
+    "Đằng sau mỗi chương trình phát thanh ý nghĩa là những câu chữ được chắt lọc bằng sự sáng tạo và chân thành. Chúc bạn luôn giữ được cảm hứng, sự tinh tế và dấu ấn riêng trong từng lời dẫn, từng thông điệp. Mong rằng mỗi ý tưởng bạn viết nên sẽ góp phần tạo ra những thanh âm thật đẹp, chạm đến người nghe và lưu lại nhiều kỷ niệm đáng nhớ cùng EOY. Chúc bạn một Giáng Sinh ngập tràn niềm vui và những điều bất ngờ dễ thương!",
+ 
+    gift: "A special gift for Phương Vy"
+  },
+ 
+  "Nguyễn Diệu Ly": {
+    department: "Ban Đối nội/Đối ngoại",
+    role: "THÀNH VIÊN BAN ĐỐI NỘI/ĐỐI NGOẠI",
+    message:
+    "Sự gắn kết của một tập thể được tạo nên từ những quan tâm nhỏ bé, những lời hỏi thăm đúng lúc và sự chân thành trong từng hành động. Chúc bạn luôn giữ được sự cởi mở, khéo léo và tinh thần nhiệt tình khi đồng hành cùng mọi người. Mong rằng mỗi hoạt động, mỗi lần phối hợp và mỗi người bạn gặp gỡ trong EOY sẽ đem đến cho bạn một câu chuyện đẹp. Chúc bạn có một mùa Noel thật ấm áp, luôn được yêu quý và luôn tìm thấy niềm vui trong mái nhà chung của chúng ta!",
+ 
+    gift: "A special gift for Diệu Ly"
+  },
+ 
+  "Phạm Hoàng Yến": {
+    department: "Ban Đối nội/Đối ngoại",
+    role: "THÀNH VIÊN BAN ĐỐI NỘI/ĐỐI NGOẠI",
+    message:
+    "Không phải lúc nào những đóng góp ý nghĩa cũng xuất hiện ở nơi nổi bật nhất. Đôi khi, chúng nằm trong sự chu đáo, tinh thần trách nhiệm và những việc làm âm thầm giúp tập thể vận hành tốt hơn. Chúc bạn luôn giữ được sự tận tâm, năng lượng tích cực và khả năng kết nối mọi người. Mong rằng hành trình tại EOY sẽ mang đến cho bạn nhiều tình bạn đẹp, nhiều trải nghiệm mới và những dấu ấn mà sau này nhớ lại, bạn sẽ luôn mỉm cười. Merry Christmas!",
+ 
+    gift: "A special gift for Hoàng Yến"
+  },
+ 
+  "Hoàng Thu Huyền": {
+    department: "Ban Truyền Thông",
+    role: "THÀNH VIÊN BAN TRUYỀN THÔNG",
+    message:
+    "Thu Huyền thân mến, mùa Giáng Sinh này EOY muốn gửi đến bạn một lời chúc thật riêng. Mong rằng giữa những ngày miệt mài chuẩn bị cho đội tuyển học sinh giỏi Địa lí cấp tỉnh và những công việc của Ban Truyền Thông, bạn vẫn tìm được niềm vui trong từng điều mình đang theo đuổi. Chúc bạn có một cái nhìn rộng mở để khám phá thế giới, sự bền bỉ để chinh phục những kiến thức mới và một tâm thế thật bình tĩnh, tự tin trước kỳ thi phía trước. Mong những vùng đất bạn tìm hiểu trên trang sách sẽ mở ra nhiều cơ hội đẹp trong tương lai; còn mỗi bức ảnh, mỗi sản phẩm bạn tạo nên cho EOY sẽ tiếp tục lưu giữ những khoảnh khắc đáng nhớ của tuổi học trò. Chúc Huyền một mùa Noel ấm áp, học tập hiệu quả và luôn tin vào nỗ lực của chính mình!",
+ 
+    gift: "A special gift for Thu Huyền"
+  }
+,
+  "Nguyễn Hoàng Khánh Chi": {
+    department: "Ban Phát Thanh",
+    role: "THÀNH VIÊN BAN PHÁT THANH",
+    message:
+    "Khánh Chi thân mến, EOY biết rằng khoảng thời gian này bạn đang dành nhiều tâm sức cho đội tuyển học sinh giỏi Ngữ văn cấp tỉnh, bên cạnh những buổi trực và hoạt động của Ban Phát Thanh. Vì vậy, Giáng Sinh này, mong bạn có thể tự thưởng cho mình những phút nghỉ ngơi thật dễ chịu sau những ngày học tập chăm chỉ. Chúc bạn luôn giữ được sự nhạy cảm trước cái đẹp của ngôn từ, một tâm trí sáng rõ khi làm bài và sự bình tĩnh, tự tin để thể hiện tốt nhất những gì mình đã chuẩn bị. Mong mỗi trang sách sẽ mở thêm một chân trời, mỗi lần cất giọng trên sóng EOY lại đem đến một niềm vui, và mỗi cố gắng hôm nay sẽ trở thành hành trang quý giá cho ngày mai. Chúc Chi một mùa Noel dịu dàng, nhiều cảm hứng và thật nhiều tin vui!",
+    gift: "A special gift for Khánh Chi"
+  }
+};
+ 
+ 
+/* =================================
+   02. MEMBER ENTRY VALIDATION
+================================= */
+ 
+function normalizeName(name) {
+  return name.trim().replace(/\s+/g," ").toLocaleLowerCase("vi");
+}
+ 
+document.getElementById("memberForm")
+.addEventListener("submit", function(event) {
+ 
+  event.preventDefault();
+ 
+  const name = document.getElementById("memberName").value.trim();
+ 
+  const department = document.getElementById("memberDepartment").value;
+ 
+  const error = document.getElementById("entryError");
+ 
+  const memberKey = Object.keys(members).find(
+    key => normalizeName(key) === normalizeName(name)
+  );
+ 
+  if (!memberKey) {
+    error.textContent =
+      "Tên chưa có trong danh sách EOY. Hãy kiểm tra lại họ và tên nhé!";
+    return;
+  }
+ 
+  const member = members[memberKey];
+ 
+  if (member.department !== department) {
+    error.textContent =
+      "Ban/chức vụ chưa chính xác với thông tin thành viên. Vui lòng kiểm tra lại!";
+    return;
+  }
+ 
+  error.textContent = "";
+  currentMemberKey = memberKey;
+  updatePersonalLetter(memberKey);
+ 
+  // Hiển thị lời chúc riêng
+  document.getElementById("wishName").textContent = memberKey;
+ 
+  document.getElementById("wishRole").textContent = member.role;
+ 
+  document.getElementById("wishMessage").textContent = member.message;
+ 
+  // Hiển thị lời chào cá nhân
+  document.getElementById("heroTagline").textContent =
+    "A special Christmas broadcast, dedicated to " + memberKey + " ❤️";
+ 
+  // Đóng màn hình nhập
+  document.getElementById("entryScreen").classList.add("hidden");
+ 
+  // Lưu trạng thái trong phiên hiện tại
+  sessionStorage.setItem("eoyMember",memberKey);
+ 
+  // Chuyển tới lời chúc cá nhân sau khi vào website
+  setTimeout(() => {
+    document.getElementById("personalWish").scrollIntoView({
+      behavior:"smooth"
+    });
+  },1000);
+ 
+});
+ 
+// Không tự bỏ qua màn hình nhập tên khi tải lại trang.
+// Mỗi lần mở lại website đều yêu cầu xác nhận thành viên.
+ 
+ 
+/* =================================
+   03. SNOW ANIMATION
+================================= */
+ 
+const canvas = document.getElementById("snowCanvas");
+ 
+const ctx = canvas.getContext("2d");
+ 
+let width,height;
+ 
+let snowflakes = [];
+ 
+function resizeCanvas() {
+ 
+  width = canvas.width = window.innerWidth;
+ 
+  height = canvas.height = window.innerHeight;
+ 
+  snowflakes = Array.from({length:150},()=>({
+ 
+    x:Math.random()*width,
+ 
+    y:Math.random()*height,
+ 
+    radius:Math.random()*3+1,
+ 
+    speed:Math.random()*1.5+.4,
+ 
+    wind:Math.random()*.7-.35,
+ 
+    opacity:Math.random()*.7+.2
+ 
+  }));
+ 
+}
+ 
+function drawSnow() {
+ 
+  ctx.clearRect(0,0,width,height);
+ 
+  snowflakes.forEach(f=>{
+ 
+    ctx.beginPath();
+ 
+    ctx.arc(f.x,f.y,f.radius,0,Math.PI*2);
+ 
+    ctx.fillStyle=`rgba(255,255,255,${f.opacity})`;
+ 
+    ctx.fill();
+ 
+    f.y+=f.speed;
+ 
+    f.x+=f.wind;
+ 
+    if(f.y>height) {
+ 
+      f.y=-10;
+ 
+      f.x=Math.random()*width;
+ 
+    }
+ 
+    if(f.x>width) f.x=0;
+ 
+    if(f.x<0) f.x=width;
+ 
+  });
+ 
+  requestAnimationFrame(drawSnow);
+ 
+}
+ 
+window.addEventListener("resize",resizeCanvas);
+ 
+resizeCanvas();
+ 
+drawSnow();
+ 
+ 
+/* =================================
+   04. COUNTDOWN
+================================= */
+ 
+function updateCountdown() {
+ 
+  const target =
+    new Date("2026-12-25T00:00:00+07:00").getTime();
+ 
+  const now = Date.now();
+ 
+  const distance = target-now;
+ 
+  if(distance<=0) {
+ 
+    document.querySelector(".timer").innerHTML =
+      "<h2 style='color:#f6d78b'>🎄 MERRY CHRISTMAS! 🎄</h2>";
+ 
+    return;
+ 
+  }
+ 
+  const d = Math.floor(distance/86400000);
+ 
+  const h = Math.floor(distance%86400000/3600000);
+ 
+  const m = Math.floor(distance%3600000/60000);
+ 
+  const s = Math.floor(distance%60000/1000);
+ 
+  document.getElementById("days").textContent=d;
+ 
+  document.getElementById("hours").textContent=
+    String(h).padStart(2,"0");
+ 
+  document.getElementById("minutes").textContent=
+    String(m).padStart(2,"0");
+ 
+  document.getElementById("seconds").textContent=
+    String(s).padStart(2,"0");
+ 
+}
+ 
+updateCountdown();
+ 
+setInterval(updateCountdown,1000);
+ 
+ 
+/* =================================
+   05. CHRISTMAS GIFTS
+   Mỗi hộp quà có nhiều lời chúc.
+================================= */
+ 
+const gifts = [
+  {
+    emoji:"❤️", title:"A Gift of Love",
+    messages:[
+      "Mong bạn luôn được bao quanh bởi những tình cảm chân thành: một lời hỏi han đúng lúc, một người sẵn lòng lắng nghe và những sự quan tâm không cần phải nói thành lời. Chúc bạn biết trao đi yêu thương nhưng cũng luôn dịu dàng với chính mình.",
+      "Giáng Sinh nhắc chúng ta rằng điều quý giá nhất đôi khi chẳng nằm dưới gốc thông, mà ở những người vẫn chọn ở bên ta. Chúc bạn có một mùa lễ đầy ắp sự ấm áp, được yêu thương đúng cách và luôn tìm thấy bình yên trong những điều giản dị.",
+      "Chúc trái tim bạn luôn đủ rộng để sẻ chia, đủ ấm để cảm thông và đủ mạnh mẽ để bước qua những ngày chưa như ý. Mong yêu thương sẽ đến với bạn từ những điều nhỏ xinh nhất, vào cả những ngày chẳng phải lễ hội.",
+      "Tặng bạn một món quà vô hình: thật nhiều cái ôm bằng lời, những cuộc trò chuyện không cần vội kết thúc và những người khiến bạn cảm thấy mình luôn có một nơi thuộc về. Merry Christmas!"
+    ]
+  },
+  {
+    emoji:"🌟", title:"A Gift of Dreams",
+    messages:[
+      "Mong những dự định bạn đang ấp ủ sẽ có cơ hội được bắt đầu và đủ thời gian để lớn lên. Đừng áp lực phải đi thật nhanh; chỉ cần mỗi ngày tiến thêm một chút, bạn đã đang đến gần hơn với điều mình mong muốn.",
+      "Chúc bạn can đảm trước những cánh cửa mới, kiên trì với lựa chọn của mình và không quên tự hào về những bước tiến nhỏ. Có thể hành trình không phải lúc nào cũng thẳng tắp, nhưng mỗi trải nghiệm đều giúp bạn hiểu mình hơn.",
+      "Nếu năm vừa qua có điều gì còn dang dở, hãy xem mùa Giáng Sinh này như một dấu phẩy dịu dàng để nghỉ ngơi rồi viết tiếp. Mong năm mới mang đến cho bạn những cơ hội xứng đáng với nỗ lực và một trái tim luôn đầy hy vọng.",
+      "Chúc ước mơ của bạn không chỉ đẹp khi được kể ra, mà còn đủ gần để bạn từng ngày biến chúng thành hiện thực. Hãy tin vào khả năng của mình và cho bản thân quyền được thử, được sai, rồi trưởng thành."
+    ]
+  },
+  {
+    emoji:"🎄", title:"A Gift of Happiness",
+    messages:[
+      "Chúc bạn có một mùa Noel với thật nhiều tiếng cười, những món ăn ngon, những cuộc hẹn vui và vài khoảnh khắc bất ngờ khiến ngày đông bỗng trở nên đáng nhớ. Mong niềm vui ở lại lâu hơn ánh đèn lễ hội.",
+      "Mong bạn tìm thấy hạnh phúc trong một buổi sáng dễ chịu, một bài hát đúng tâm trạng, một tin nhắn đáng yêu hay đơn giản là hoàn thành việc mình đã cố gắng suốt thời gian qua.",
+      "Chúc những ngày cuối năm của bạn nhẹ nhàng hơn, lịch học và công việc bớt dày đặc hơn, còn thời gian dành cho bản thân, gia đình và bạn bè thì nhiều thêm một chút.",
+      "Tặng bạn lời chúc về những niềm vui không cần lý do lớn lao: một nụ cười thật tươi, một ngày bình yên và một tối Giáng Sinh mà khi nhớ lại, bạn vẫn thấy lòng mình lấp lánh."
+    ]
+  },
+  {
+    emoji:"✨", title:"A Gift of Hope",
+    messages:[
+      "Không phải ngày nào bầu trời cũng quang đãng, nhưng điều đó không làm những vì sao biến mất. Chúc bạn giữ được niềm tin trong những lúc phân vân và luôn nhớ rằng mình có thể bắt đầu lại bằng một bước nhỏ.",
+      "Mong những điều chưa thành trong năm cũ sẽ trở thành động lực, không phải gánh nặng. Chúc bạn đủ bình tĩnh để đón nhận thử thách, đủ sáng suốt để chọn hướng đi và đủ lạc quan để nhận ra cơ hội trong những thay đổi.",
+      "Có thể bạn chưa nhìn thấy kết quả của mọi cố gắng hôm nay, nhưng từng nỗ lực đều đang góp phần tạo nên phiên bản trưởng thành hơn của bạn. Cứ bền bỉ nhé, những điều tốt đẹp vẫn đang trên đường đến.",
+      "Chúc bạn luôn có một tia sáng để hướng về, một mục tiêu khiến mình háo hức thức dậy và những người bạn đồng hành sẵn sàng cổ vũ. Mong năm mới mở ra nhiều trang đáng mong chờ."
+    ]
+  },
+  {
+    emoji:"🧸", title:"A Gift of Warmth",
+    messages:[
+      "Giữa mùa đông se lạnh, mong bạn luôn có một góc nhỏ bình yên để trở về, một mái nhà đầy tiếng nói cười và những người khiến bạn không cần phải gồng mình mà vẫn được đón nhận.",
+      "Chúc bạn có thời gian nghỉ ngơi thật trọn vẹn, ngủ đủ giấc, ăn những món mình thích và tạm gác lại những bộn bề. Bạn cũng xứng đáng được chăm sóc và vỗ về sau những ngày cố gắng.",
+      "Mong hơi ấm của Giáng Sinh không chỉ đến từ ánh đèn hay chiếc khăn len, mà còn từ sự tử tế bạn nhận được và trao đi. Chúc bạn luôn gặp những người chân thành trên hành trình của mình.",
+      "Gửi bạn một lời nhắc dịu dàng: không cần lúc nào cũng phải thật giỏi hay thật mạnh mẽ. Hãy cho mình những khoảng nghỉ, tận hưởng hiện tại và đón nhận sự quan tâm từ những người yêu quý bạn."
+    ]
+  },
+  {
+    emoji:"🔔", title:"A Gift of Beautiful Memories",
+    messages:[
+      "Tuổi trẻ được dệt nên từ những điều rất đỗi bình thường: một buổi tập muộn, tiếng cười trong nhóm chat, lần cùng nhau hoàn thành công việc và cả những khoảnh khắc chẳng ai kịp chụp ảnh. Mong bạn có thật nhiều ký ức như thế.",
+      "Chúc bạn gặp được những người mà chỉ cần nhắc tên một hoạt động cũ, cả nhóm đã có thể cười vang vì nhớ lại. Mong những ngày ở EOY sẽ trở thành một chương thật đẹp trong cuốn nhật ký thanh xuân của bạn.",
+      "Hãy lưu giữ cả những ngày rực rỡ lẫn những ngày còn vụng về, bởi chính chúng làm nên câu chuyện riêng của bạn. Mong một ngày nhìn lại, bạn sẽ thấy mình đã trưởng thành và từng có một thanh xuân thật đáng yêu.",
+      "Mong mỗi mùa Noel về sau đều mang theo một kỷ niệm mới: một giai điệu quen, một tấm ảnh tập thể, một câu chuyện hậu trường và cảm giác biết ơn vì đã từng cùng nhau tạo nên những điều ấy."
+    ]
+  },
+  {
+    emoji:"💌", title:"A Gift of Friendship",
+    messages:[
+      "Chúc bạn có những người bạn không chỉ xuất hiện trong lúc vui, mà còn biết lắng nghe khi bạn cần một khoảng lặng. Mong tình bạn được nuôi dưỡng bằng sự chân thành, tôn trọng và những điều nhỏ bé mỗi ngày.",
+      "Có những người ban đầu chỉ là đồng đội trong một hoạt động, rồi dần trở thành người lưu giữ cùng ta cả một quãng thanh xuân. Mong EOY mang đến cho bạn những kết nối đẹp như thế.",
+      "Chúc những cuộc trò chuyện của bạn luôn có tiếng cười, những lần hợp tác luôn có sự thấu hiểu và những bất đồng nếu có cũng được hóa giải bằng sự lắng nghe. Một tập thể đẹp bắt đầu từ những người biết trân trọng nhau.",
+      "Mong bạn luôn có một nhóm bạn để cùng lên ý tưởng, cùng hoàn thành deadline, cùng ăn mừng những thành quả nhỏ và cùng nhắc nhau rằng hành trình sẽ vui hơn khi có đồng đội."
+    ]
+  },
+  {
+    emoji:"🎙️", title:"A Gift of EOY",
+    messages:[
+      "EOY là nơi mỗi người mang đến một sắc màu, một cá tính và một thanh âm riêng. Cảm ơn bạn vì đã góp một phần của mình vào bản hòa âm ấy. Mong chúng ta sẽ còn cùng nhau tạo nên nhiều chương trình chỉn chu và nhiều kỷ niệm khó quên.",
+      "Có thể người nghe chỉ nhớ một giai điệu hay một lời dẫn, nhưng phía sau đó là rất nhiều bàn tay cùng chuẩn bị. Chúc bạn luôn thấy tự hào về phần việc của mình và cảm nhận được giá trị khi là một mảnh ghép của EOY.",
+      "Từ phòng phát thanh đến những hoạt động phía sau hậu trường, mỗi đóng góp đều làm nên câu chuyện chung. Mong bạn tiếp tục khám phá thế mạnh, dám thử điều mới và tìm thấy niềm vui trong hành trình trưởng thành cùng CLB.",
+      "Chúc EOY trong mắt bạn luôn là một miền ký ức ấm áp: có những người đồng đội đáng quý, những lần phối hợp đáng nhớ, những ý tưởng thành hình và những thanh âm tuổi trẻ được cất lên bằng tất cả nhiệt thành.",
+      "Nếu EOY là một bản nhạc, mỗi thành viên chính là một nốt riêng không thể thay thế. Cảm ơn bạn đã có mặt, đã góp sức và đã làm bản nhạc ấy trở nên đầy đặn hơn. Hẹn cùng nhau viết tiếp những mùa thanh xuân thật đẹp!"
+    ]
+  }
+];
+ 
+const memberGiftNotes = {
+  "Đặng Hoài Thu": "Cảm ơn cô đã gieo niềm tin để EOY có thể bắt đầu và lớn lên từng ngày. Mong hành trình cùng đội tuyển Địa lí luôn đem đến cho cô những học trò chăm chỉ, những kết quả đẹp và thật nhiều khoảnh khắc tự hào.",
+  "Đặng Thị Thu Trang": "Chúc người giữ nhịp của Ban Phát Thanh luôn vững vàng trước micro, tinh tế trong từng lựa chọn âm thanh và đủ năng lượng để biến mỗi buổi lên sóng thành một cuộc hẹn đáng mong chờ.",
+  "Đại Hà Anh": "Mong bạn luôn giữ được khả năng lắng nghe nhiều phía, kết nối những cá tính khác nhau và biến sự phối hợp thành sức mạnh chung của EOY.",
+  "Nguyễn Thị Hồng": "Chúc người kể câu chuyện EOY luôn có con mắt tìm thấy vẻ đẹp trong khoảnh khắc nhỏ, có ý tưởng mới trong những ngày bình thường và có thật nhiều sản phẩm khiến mình tự hào.",
+  "Phạm Phương Linh": "Mong ngòi bút của bạn luôn tìm được từ ngữ sáng rõ, lời dẫn có nhịp điệu và những câu chuyện đủ chân thành để ở lại trong lòng người nghe.",
+  "Nguyễn Thị Hồng Vân": "Chúc bạn càng ngày càng tự tin với chất giọng riêng, biết làm chủ nhịp đọc và truyền đi nguồn năng lượng khiến buổi sáng ở trường thêm tươi mới.",
+  "Đỗ Ngọc Minh Minh": "Mong mỗi lần chuẩn bị và tham gia chương trình giúp bạn khám phá thêm một khả năng mới, thêm vững vàng khi phối hợp và thêm yêu những thanh âm mình góp phần tạo nên.",
+  "Nguyễn Phương Vy": "Chúc bạn giữ mãi sự tự nhiên, linh hoạt và nét duyên riêng khi lên sóng; mong mỗi lần cầm micro đều là một trải nghiệm vui và một bước tiến mới.",
+  "Nguyễn Diệu Ly": "Mong sự cởi mở của bạn tiếp tục tạo nên những cuộc gặp gỡ dễ chịu, những lời hỏi thăm đúng lúc và cảm giác thân thuộc trong đại gia đình EOY.",
+  "Phạm Hoàng Yến": "Chúc bạn luôn thấy công sức của mình được ghi nhận; sự chu đáo và tinh thần trách nhiệm của bạn là một phần quan trọng giúp các hoạt động chung diễn ra trọn vẹn.",
+  "Hoàng Thu Huyền": "Một lời nhắn dành riêng cho Huyền: hãy tin vào quá trình mình đã kiên trì. Chúc bạn vừa khám phá thế giới qua từng trang Địa lí, vừa lưu giữ thế giới tuổi trẻ qua những sản phẩm truyền thông của EOY.",
+  "Nguyễn Hoàng Khánh Chi": "Mong Chi luôn giữ được tình yêu với những trang văn, sự vững vàng trước thử thách và niềm vui khi được cất tiếng nói cùng EOY. Chúc bạn tự tin với hành trình mình đã chọn và đón nhận thành quả xứng đáng."
+};
+ 
+const giftClosings = [
+  "Và nếu hôm nay bạn cần nghe một lời động viên: bạn đang làm tốt hơn mình nghĩ đấy. Hãy tự hào về chính mình nhé!",
+  "Mong món quà nhỏ này ở lại như một chiếc chuông ngân, nhắc bạn rằng luôn có những điều đẹp đẽ đang chờ phía trước.",
+  "Chúc bạn đón một mùa Noel thật riêng, thật vui và bước sang năm mới với trái tim đầy ắp năng lượng tốt lành.",
+  "Cảm ơn vì đã là một phần của EOY. Hẹn gặp bạn trong những thanh âm, ý tưởng và kỷ niệm tiếp theo!",
+  "Hãy giữ lại điều khiến bạn mỉm cười hôm nay, rồi mang nụ cười ấy đi qua những ngày đầu năm mới. Merry Christmas!",
+  "Dù hành trình phía trước có bận rộn đến đâu, mong bạn vẫn luôn tìm được niềm vui trong điều mình yêu và những người đồng hành bên cạnh."
+];
+ 
+function openGift(index) {
+  const gift = gifts[index];
+  const member = currentMemberKey ? members[currentMemberKey] : null;
+  const memberName = currentMemberKey || "thành viên EOY";
+  const note = memberGiftNotes[memberName] || "Mong bạn luôn giữ được niềm vui và sự nhiệt thành trên hành trình của mình.";
+  const variant = memberName.split("").reduce((sum,ch)=>sum+ch.charCodeAt(0),0) % gift.messages.length;
+  const baseMessage = gift.messages[variant];
+  const closing = giftClosings[(index + variant) % giftClosings.length];
+  const personalizedMessage = `${memberName} thân mến,
+ 
+${baseMessage}
+ 
+${note}
+ 
+${closing}`;
+  showModal(gift.emoji, `${gift.title} • ${memberName}`, personalizedMessage);
+}
+ 
+ 
+/* =================================
+   06. TREE WISH - PERSONALIZED & ROTATING
+   Mỗi thành viên có bộ điều ước riêng.
+   Mỗi lần chạm cây sẽ hiện điều ước tiếp theo,
+   không chọn ngẫu nhiên nên không lặp liên tiếp.
+================================= */
+ 
+const memberTreeWishes = {
+  "Đặng Hoài Thu": [
+    "Kính chúc cô Hoài Thu luôn mạnh khỏe, bình an và giữ được nguồn năng lượng tích cực trên hành trình gieo tri thức. Mong đội tuyển học sinh giỏi Địa lí sẽ có một mùa ôn luyện nhiều cảm hứng, các em tiến bộ từng ngày và gặt hái những kết quả thật đáng tự hào.",
+    "Mong những điều cô tận tâm vun đắp – từ mái nhà EOY đến lớp học và đội tuyển Địa lí – đều nở thành những thành quả đẹp. Chúc cô có một mùa Noel ấm áp, nhiều niềm vui bên gia đình và luôn nhận được sự yêu quý từ học trò.",
+    "Chúc cô luôn có thật nhiều sức khỏe để tiếp tục truyền cảm hứng, thật nhiều niềm vui trong mỗi ngày đến trường và những phút giây bình yên để tận hưởng thành quả của hành trình mình đã chọn."
+],
+  "Đặng Thị Thu Trang": [
+    "Chúc Trang luôn vững vàng trong vai trò người giữ nhịp cho Ban Phát Thanh. Mong mỗi lần bật micro là một lần tự tin, mỗi chương trình lên sóng đều trở thành dấu mốc đáng nhớ và mỗi ý tưởng đều tìm được cách cất thành lời.",
+    "Mong Trang có một mùa đông thật ấm, một năm mới nhiều chương trình thành công và một tập thể luôn đồng lòng phía sau. Đừng quên dành cho mình những phút nghỉ ngơi giữa lịch trình bận rộn nhé!",
+    "Chúc người giữ nhịp phát sóng của EOY luôn gặp đúng giai điệu, đúng cảm hứng và đúng những người đồng đội tuyệt vời. Mong thanh xuân của Trang vang lên bằng thật nhiều thanh âm rực rỡ."
+  ],
+  "Đại Hà Anh": [
+    "Chúc Hà Anh luôn giữ được sự tinh tế trong kết nối, sự bình tĩnh trước những tình huống bất ngờ và sự chân thành trong từng cuộc gặp gỡ. Mong mọi nỗ lực vun đắp tập thể đều được đáp lại bằng sự tin yêu.",
+    "Mong những nhịp cầu Hà Anh xây dựng sẽ đưa EOY đến gần hơn với nhiều người bạn mới. Chúc bạn có thật nhiều cuộc trò chuyện vui, những sự hợp tác thuận lợi và những kỷ niệm đáng trân trọng.",
+    "Chúc Hà Anh đủ kiên định để dẫn lối, đủ dịu dàng để lắng nghe và luôn có đồng đội sát cánh. Mong mùa Giáng Sinh này đem đến một khoảng nghỉ bình yên sau những ngày tất bật."
+  ],
+  "Nguyễn Thị Hồng": [
+    "Chúc Hồng luôn có một kho ý tưởng đầy màu sắc, một góc nhìn mới mẻ và thật nhiều cảm hứng để kể câu chuyện EOY qua từng khung hình, bài viết và dấu ấn truyền thông.",
+    "Mong mọi sản phẩm Hồng tạo nên đều mang dấu ấn riêng, được đón nhận bằng sự yêu mến và trở thành những mảnh ghép đẹp trong hành trình của CLB. Chúc bạn Noel lung linh và năm mới bùng nổ sáng tạo!",
+    "Chúc người lưu giữ hình ảnh EOY luôn bắt gặp vẻ đẹp trong những khoảnh khắc bình thường nhất. Mong máy ảnh luôn đầy pin, ý tưởng luôn đầy ắp và nụ cười luôn thường trực."
+  ],
+  "Phạm Phương Linh": [
+    "Chúc Phương Linh luôn tìm được những câu chữ vừa vặn với cảm xúc, những ý tưởng đủ mới mẻ và nguồn cảm hứng đủ bền lâu để viết nên các chương trình chạm đến người nghe.",
+    "Mong từng kịch bản Linh viết đều có cơ hội được vang lên, từng thông điệp đều tìm thấy người cần lắng nghe và từng nỗ lực thầm lặng đều được ghi nhận. Chúc bạn một mùa Noel dịu dàng như trang viết đẹp.",
+    "Chúc người chắp bút cho EOY luôn có một tâm hồn phong phú, một trí tưởng tượng bay xa và thật nhiều câu chuyện đẹp để kể. Mong năm mới mở ra những trang đầy ắp điều đáng nhớ."
+  ],
+  "Nguyễn Thị Hồng Vân": [
+    "Chúc Hồng Vân ngày càng tự tin khi đứng trước micro, làm chủ giọng nói và truyền đi thật nhiều năng lượng tích cực. Mong mỗi buổi phát thanh đều để lại trong bạn một niềm vui nho nhỏ.",
+    "Mong Vân luôn tìm thấy niềm vui trong từng ca trực, từng lần chuẩn bị nội dung và từng khoảnh khắc được kết nối với thầy cô, bạn bè qua loa phát thanh. Chúc bạn có một mùa Noel rộn ràng tiếng cười.",
+    "Chúc giọng nói của Vân ngày càng có màu sắc riêng, hành trình ở EOY ngày càng nhiều trải nghiệm thú vị và những người đồng đội luôn là nguồn động viên tuyệt vời."
+  ],
+  "Đỗ Ngọc Minh Minh": [
+    "Chúc Minh Minh luôn giữ được sự chỉn chu và tinh thần trách nhiệm trong mỗi buổi phát thanh. Mong những cố gắng phía sau hậu trường sẽ giúp bạn ngày càng tự tin và trưởng thành hơn.",
+    "Mong Minh Minh có thêm nhiều cơ hội thử sức, học hỏi những kỹ năng mới và khám phá khả năng của chính mình. Chúc mùa Giáng Sinh mang đến thật nhiều niềm vui giản dị và bất ngờ dễ thương.",
+    "Chúc bạn luôn gặp những đồng đội biết sẻ chia, những công việc khiến mình hào hứng và những thành quả nhỏ đủ làm lòng tự hào. Cứ tiến bộ theo nhịp riêng của mình nhé!"
+  ],
+  "Nguyễn Phương Vy": [
+    "Chúc Phương Vy luôn giữ được nét tự nhiên và sự chân thành trong mỗi lần lên sóng. Mong giọng nói của bạn sẽ mang đến thật nhiều khoảnh khắc vui vẻ và gần gũi cho người nghe.",
+    "Mong Vy mạnh dạn thử những điều mới, khám phá thêm màu sắc riêng của mình và luôn cảm thấy được trân trọng trong tập thể EOY. Chúc bạn một mùa Noel ngọt ngào, ngập tràn tiếng cười.",
+    "Chúc những ngày đồng hành cùng EOY của Vy có thêm nhiều câu chuyện thú vị, những lần phối hợp ăn ý và những kỷ niệm mà sau này nhớ lại vẫn thấy lòng ấm áp."
+  ],
+  "Nguyễn Diệu Ly": [
+    "Chúc Diệu Ly luôn giữ được sự cởi mở, khéo léo và tinh thần nhiệt tình trong mỗi hoạt động kết nối. Mong mỗi cuộc gặp gỡ đều đem đến một người bạn mới hoặc một câu chuyện đáng nhớ.",
+    "Mong sự chu đáo của Ly sẽ góp phần làm cho EOY luôn là nơi mọi người cảm thấy được chào đón và sẻ chia. Chúc bạn có một mùa Giáng Sinh bình yên bên những người thân yêu.",
+    "Chúc Ly luôn có đủ năng lượng cho những hoạt động sắp tới, đủ thời gian cho những điều mình yêu thích và thật nhiều niềm vui khi nhìn thấy tập thể ngày một gắn bó."
+  ],
+  "Phạm Hoàng Yến": [
+    "Chúc Hoàng Yến luôn giữ được sự tận tâm và tinh thần trách nhiệm trong từng việc nhỏ. Mong những đóng góp thầm lặng của bạn sẽ góp phần tạo nên một EOY gắn kết và vững vàng hơn.",
+    "Mong Yến có thật nhiều người bạn chân thành, những lần phối hợp thật ăn ý và những trải nghiệm giúp bạn trưởng thành. Chúc mùa đông này đem đến sự ấm áp và nhiều điều như ý.",
+    "Chúc Hoàng Yến luôn tự tin với giá trị mình mang lại, vui với những thành quả đã góp sức và háo hức trước những hành trình mới. Noel an lành và năm mới thật nhiều may mắn nhé!"
+  ],
+  "Hoàng Thu Huyền": [
+    "Chúc Huyền giữ được sự tập trung và bình tĩnh trong chặng ôn luyện đội tuyển Địa lí cấp tỉnh. Mong những kiến thức bạn bền bỉ tích lũy sẽ kết nối thành một bức tranh thật rõ ràng, giúp bạn tự tin thể hiện năng lực trong kỳ thi.",
+    "Mong mỗi miền đất, mỗi lát cắt thiên nhiên và mỗi câu chuyện địa lí bạn khám phá đều khơi dậy thêm sự tò mò và niềm yêu thích học tập. Chúc Huyền có một mùa Noel vui vẻ, học tập hiệu quả và luôn có thời gian dành cho những điều mình yêu.",
+    "Chúc cô gái của Ban Truyền Thông luôn có góc nhìn mới mẻ, những ý tưởng sáng tạo và đủ kiên trì để theo đuổi mục tiêu. Mong hành trình Địa lí phía trước mở ra nhiều chân trời đẹp, còn hành trình EOY mang đến thật nhiều kỷ niệm đáng nhớ."
+],
+  "Nguyễn Hoàng Khánh Chi": [
+    "Chúc Khánh Chi có một tâm thế thật vững vàng khi bước vào kỳ thi học sinh giỏi Ngữ văn cấp tỉnh. Mong những trang sách, những lần đọc sâu và quá trình rèn luyện bền bỉ sẽ giúp bạn tự tin viết nên bài làm mang dấu ấn của chính mình.",
+    "Mong Chi luôn giữ được trái tim nhạy cảm trước vẻ đẹp của văn chương nhưng cũng thật sáng suốt, bình tĩnh trước mỗi thử thách. Chúc bạn cân bằng tốt giữa việc học và hoạt động phát thanh, để mỗi ngày đều có một điều khiến mình thấy vui và có động lực.",
+    "Chúc thanh âm của Khánh Chi trên sóng EOY luôn trong trẻo, tự tin; chúc hành trình chinh phục Ngữ văn có nhiều cảm hứng và những nỗ lực hôm nay sẽ đưa bạn đến gần hơn với mục tiêu mình mong muốn."
+]
+};
+ 
+const treeWishIndexes = {};
+ 
+function treeWish() {
+  const name = currentMemberKey || "người bạn EOY";
+  const wishes = memberTreeWishes[name] || [
+    "Chúc bạn một mùa Giáng Sinh an lành, nhiều tiếng cười và một năm mới tràn đầy những cơ hội tốt đẹp.",
+    "Mong những điều tử tế sẽ tìm đến bạn, những dự định đang ấp ủ dần thành hiện thực và mỗi ngày đều có một lý do để mỉm cười.",
+    "Chúc bạn luôn có những người đồng hành chân thành, đủ can đảm theo đuổi ước mơ và thật nhiều kỷ niệm đẹp cùng EOY."
+  ];
+ 
+  const index = treeWishIndexes[name] || 0;
+  const wish = wishes[index % wishes.length];
+  treeWishIndexes[name] = (index + 1) % wishes.length;
+ 
+  const note = memberGiftNotes[name] ||
+    "Mong bạn luôn có thật nhiều niềm vui và những người đồng hành chân thành.";
+ 
+  showModal("🎄", `Điều ước dành riêng cho ${name}`, `${name} thân mến!\n\n${wish}\n\n${note}\n\n— Một lời chúc nhỏ từ đại gia đình EOY ❤️`);
+}
+ 
+ 
+/* =================================
+   07. MODAL
+================================= */
+ 
+function showModal(emoji,title,text) {
+ 
+  document.getElementById("modalEmoji").textContent=emoji;
+ 
+  document.getElementById("modalTitle").textContent=title;
+ 
+  document.getElementById("modalText").textContent=text;
+ 
+  document.getElementById("modal").classList.add("show");
+ 
+}
+ 
+function closeModal() {
+  document.getElementById("modal").classList.remove("show");
+}
+ 
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeModal();
+});
+ 
+function closeOutside(e) {
+ 
+  if(e.target.id==="modal") closeModal();
+ 
+}
+ 
+ 
+/* =================================
+   08. PERSONALIZED CHRISTMAS LETTER
+   Lá thư cuối trang thay đổi theo thành viên đã xác nhận.
+================================= */
+ 
+function updatePersonalLetter(memberKey) {
+  const member = members[memberKey];
+  if (!member) return;
+  const greetings = {
+    "Đặng Hoài Thu": "Kính gửi cô Đặng Hoài Thu – người đồng hành từ những ngày đầu của EOY,",
+    "Đặng Thị Thu Trang": "Gửi Thu Trang – người giữ nhịp phát thanh,",
+    "Đại Hà Anh": "Gửi Hà Anh – nhịp cầu kết nối EOY,",
+    "Nguyễn Thị Hồng": "Gửi Hồng – người kể chuyện bằng hình ảnh,",
+    "Phạm Phương Linh": "Gửi Phương Linh – người chắp cánh câu chữ,",
+    "Nguyễn Thị Hồng Vân": "Gửi Hồng Vân – thanh âm đầy năng lượng,",
+    "Đỗ Ngọc Minh Minh": "Gửi Minh Minh – mảnh ghép đáng quý của EOY,",
+    "Nguyễn Phương Vy": "Gửi Phương Vy – sắc màu tươi vui của EOY,",
+    "Nguyễn Diệu Ly": "Gửi Diệu Ly – người lan tỏa sự gắn kết,",
+    "Phạm Hoàng Yến": "Gửi Hoàng Yến – người đồng hành tận tâm,",
+    "Hoàng Thu Huyền": "Gửi Thu Huyền – người kể chuyện bằng hình ảnh và đang khám phá thế giới Địa lí,",
+    "Nguyễn Hoàng Khánh Chi": "Gửi Khánh Chi – thanh âm của Ban Phát Thanh và người yêu những trang văn,",
+  };
+  const letters = {
+    "Đặng Hoài Thu": "Cô thân mến, khi nhìn lại hành trình EOY, chúng em hiểu rằng những bước đi đầu tiên sẽ khó có thể trọn vẹn nếu thiếu sự tin tưởng và đồng hành của cô. Cảm ơn cô đã kiên nhẫn lắng nghe, định hướng và tiếp thêm động lực để chúng em dám bắt đầu, dám thử sức và cùng nhau trưởng thành. Trong vai trò đồng hành cùng đội tuyển học sinh giỏi Địa lí, mong cô có thật nhiều sức khỏe, sự hứng khởi và những học trò chăm chỉ để mỗi giờ ôn luyện đều là một hành trình ý nghĩa. Chúc cô và gia đình một mùa Giáng Sinh bình an, ấm áp; mong năm mới mang đến cho cô nhiều niềm vui, thành công và những điều dịu dàng xứng đáng với tâm huyết cô đã trao đi.",
+    "Đặng Thị Thu Trang": "Mong bạn luôn vững vàng sau mỗi lần lên sóng, luôn tìm thấy niềm vui trong từng kịch bản và tự hào với những chương trình mình góp sức tạo nên. Chúc chiếc micro của bạn luôn đón nhận những thanh âm đẹp, còn hành trình dẫn dắt ban Phát Thanh sẽ đầy cảm hứng, đồng đội và những dấu mốc đáng nhớ.",
+    "Đại Hà Anh": "Chúc bạn luôn giữ được sự tinh tế để lắng nghe, sự chân thành để kết nối và bản lĩnh để đưa tập thể tiến về phía trước. Mong mỗi cuộc gặp gỡ đều mở ra một tình bạn đẹp, mỗi hoạt động đều để lại một kỷ niệm vui và mỗi nỗ lực của bạn đều được trân trọng.",
+    "Nguyễn Thị Hồng": "Mong nguồn sáng tạo trong bạn luôn dồi dào, mỗi ý tưởng đều tìm được cách thể hiện thật riêng và mỗi sản phẩm truyền thông đều kể được một câu chuyện đáng nhớ. Chúc bạn có thật nhiều khoảnh khắc đẹp để ghi lại, nhiều cảm hứng để sẻ chia và nhiều thành quả khiến bản thân tự hào.",
+    "Phạm Phương Linh": "Chúc bạn luôn tìm được những câu chữ vừa vặn với cảm xúc, những ý tưởng mới mẻ và cảm hứng để viết nên các chương trình chạm đến người nghe. Mong mỗi trang kịch bản đều mang một dấu ấn riêng, và mỗi lần cầm bút lại là một lần bạn khám phá thêm khả năng của chính mình.",
+    "Nguyễn Thị Hồng Vân": "Chúc bạn luôn tự tin khi cất giọng, bình tĩnh trước micro và vui với từng buổi phát thanh. Mong những lần luyện đọc, những buổi trực và những chương trình cùng đồng đội sẽ trở thành kỷ niệm thật đẹp, giúp bạn ngày càng trưởng thành và tỏa sáng theo cách riêng.",
+    "Đỗ Ngọc Minh Minh": "Mong sự chăm chút và tinh thần trách nhiệm của bạn luôn được đền đáp bằng những chương trình trọn vẹn, những trải nghiệm mới và niềm vui khi nhìn thấy thành quả chung. Chúc bạn luôn mạnh dạn thử sức, khám phá thế mạnh của mình và có một mùa đông thật ấm áp.",
+    "Nguyễn Phương Vy": "Chúc bạn luôn giữ nét tự nhiên, sự tươi sáng và nguồn năng lượng tích cực trong mỗi lần đồng hành cùng EOY. Mong mỗi buổi phát thanh là một trải nghiệm thú vị, mỗi người bạn gặp là một niềm vui và mỗi ngày mới đều đem đến một điều đáng mong chờ.",
+    "Nguyễn Diệu Ly": "Chúc bạn luôn khéo léo trong kết nối, nhiệt tình trong từng hoạt động và tìm thấy niềm vui từ những điều nhỏ bé. Mong sự chân thành của bạn sẽ góp phần làm EOY thêm gần gũi, để mỗi thành viên đều cảm nhận được mình là một phần quan trọng của tập thể.",
+    "Phạm Hoàng Yến": "Mong sự chu đáo và tinh thần trách nhiệm của bạn luôn được nhìn thấy, trân trọng và tiếp thêm động lực. Chúc bạn có thêm nhiều người bạn đồng hành, nhiều trải nghiệm đáng nhớ và thật nhiều tiếng cười trong những hoạt động sắp tới của EOY.",
+    "Hoàng Thu Huyền": "Huyền à, có lẽ mùa đông năm nay của bạn sẽ có thêm những trang Atlat, những vùng kiến thức Địa lí và cả những buổi ôn luyện cần thật nhiều tập trung. EOY mong bạn đừng quên rằng mọi tiến bộ đều được tạo nên từ những cố gắng nhỏ mỗi ngày. Hãy bình tĩnh, tin vào quá trình chuẩn bị của mình và bước vào kỳ thi học sinh giỏi Địa lí cấp tỉnh với sự tự tin. Đồng thời, mong bạn vẫn giữ được niềm vui sáng tạo của Ban Truyền Thông – nơi những góc nhìn và ý tưởng riêng của bạn góp phần lưu lại câu chuyện EOY. Chúc bạn một mùa Noel ấm áp, có thời gian nghỉ ngơi, có thêm cảm hứng và đón năm mới bằng thật nhiều hy vọng.",
+    "Nguyễn Hoàng Khánh Chi": "Chi thân mến, những trang văn đôi khi mở ra cả một thế giới, và hành trình học tập của bạn cũng đang được viết nên từ từng ngày kiên trì như thế. EOY biết bạn đang nỗ lực cho kỳ thi học sinh giỏi Ngữ văn cấp tỉnh, nên mong bạn luôn giữ được tình yêu với con chữ, sự bình tĩnh khi đứng trước đề bài và niềm tin vào những gì mình đã chuẩn bị. Đừng quên dành cho bản thân những khoảng nghỉ cần thiết, để khi trở lại với trang sách hay chiếc micro, bạn vẫn có đủ năng lượng và cảm hứng. Cảm ơn Chi vì đã góp thêm một thanh âm cho Ban Phát Thanh. Chúc bạn một mùa Giáng Sinh dịu dàng, một kỳ thi thật tự tin và một năm mới có nhiều cánh cửa đẹp mở ra."
+  };
+  document.getElementById("letterGreeting").textContent = greetings[memberKey] || `Gửi ${memberKey},`;
+  document.getElementById("letterMessage").textContent = letters[memberKey] || `Chúc ${memberKey} một mùa Giáng Sinh an lành, nhiều cảm hứng và thật nhiều khoảnh khắc đáng nhớ cùng đại gia đình EOY.`;
+}
+ 
+ 
+/* =================================
+   09. ORIGINAL CHRISTMAS CHIME MUSIC
+================================= */
+ 
+let musicOn=false;
+  const backgroundMusic = new Audio("audio/christmas-music.mp3");
+  backgroundMusic.loop = true;
+  backgroundMusic.preload = "auto";
+  backgroundMusic.volume = 0.45;
+
+  backgroundMusic.addEventListener("error", () => {
+    const btn=document.getElementById("musicBtn");
+    musicOn=false;
+    btn.textContent="♫ MUSIC OFF";
+    btn.setAttribute("aria-pressed","false");
+    console.error("Không thể tải audio/christmas-music.mp3. Hãy kiểm tra cấu trúc thư mục.");
+  });
+
+  async function toggleMusic() {
+    const btn=document.getElementById("musicBtn");
+
+    if(!musicOn) {
+      try {
+        await backgroundMusic.play();
+        musicOn=true;
+        btn.textContent="♫ MUSIC ON";
+        btn.setAttribute("aria-pressed","true");
+      } catch(error) {
+        musicOn=false;
+        btn.textContent="♫ MUSIC OFF";
+        btn.setAttribute("aria-pressed","false");
+        alert("Chưa thể phát nhạc. Hãy kiểm tra file christmas-music.mp3 nằm trong thư mục audio cạnh file index.html nhé!");
+      }
+    } else {
+      backgroundMusic.pause();
+      musicOn=false;
+      btn.textContent="♫ MUSIC OFF";
+      btn.setAttribute("aria-pressed","false");
+    }
+  }
+
+  /* =================================
+   10. PREMIUM INTERACTIONS
+================================= */
+(() => {
+  const progress=document.getElementById("readingProgress");
+  const header=document.querySelector("header");
+  const nav=document.getElementById("siteNav");
+  const menuToggle=document.getElementById("menuToggle");
+  const snowToggle=document.getElementById("snowToggle");
+  const snowCanvas=document.getElementById("snowCanvas");
+  const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const updateScrollUI=()=>{
+    const maxScroll=document.documentElement.scrollHeight-window.innerHeight;
+    const ratio=maxScroll>0?window.scrollY/maxScroll:0;
+    if(progress) progress.style.width=`${Math.min(100,ratio*100)}%`;
+    if(header) header.classList.toggle("scrolled",window.scrollY>35);
+  };
+  window.addEventListener("scroll",updateScrollUI,{passive:true});
+  window.addEventListener("resize",updateScrollUI);
+  updateScrollUI();
+  if(menuToggle&&nav){
+    menuToggle.addEventListener("click",()=>{
+      const open=nav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded",String(open));
+      menuToggle.setAttribute("aria-label",open?"Đóng menu":"Mở menu");
+      menuToggle.textContent=open?"×":"☰";
+    });
+    nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
+      nav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded","false");
+      menuToggle.setAttribute("aria-label","Mở menu");
+      menuToggle.textContent="☰";
+    }));
+  }
+  if(snowToggle&&snowCanvas){
+    snowToggle.addEventListener("click",()=>{
+      const on=snowToggle.getAttribute("aria-pressed")==="true";
+      snowToggle.setAttribute("aria-pressed",String(!on));
+      snowToggle.setAttribute("aria-label",on?"Bật hiệu ứng tuyết":"Tắt hiệu ứng tuyết");
+      snowToggle.textContent=on?"✧":"❄";
+      snowCanvas.style.display=on?"none":"block";
+    });
+  }
+  const reveal=document.querySelectorAll(".world-card,.countdown,.tree-area,.gift,.member-wish,.letter-box");
+  if(!reduceMotion&&"IntersectionObserver" in window){
+    const observer=new IntersectionObserver((entries,obs)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){entry.target.classList.add("is-visible");obs.unobserve(entry.target);}
+      });
+    },{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+    reveal.forEach(item=>{item.classList.add("reveal-ready");observer.observe(item);});
+  }
+  const links=[...document.querySelectorAll("#siteNav a[href^='#']")];
+  const sections=links.map(link=>document.querySelector(link.getAttribute("href"))).filter(Boolean);
+  if("IntersectionObserver" in window&&sections.length){
+    const activeObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting) links.forEach(link=>link.classList.toggle("active",link.getAttribute("href")===`#${entry.target.id}`));
+      });
+    },{rootMargin:"-35% 0px -55% 0px"});
+    sections.forEach(section=>activeObserver.observe(section));
+  }
+})();
+ 
+</script>
+ 
+</body>
+</html>
